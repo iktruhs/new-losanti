@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f1b26">
+  <meta name="description" content="A fictional international index of heroes, vigilantes, enhanced individuals and humanlike non-baseline persons.">
+  <title>International Hero &amp; Vigilante Index | Public Records</title>
+  <style>
+    :root {
+      --navy-950: #0a131c;
+      --navy-900: #0f1b26;
+      --navy-800: #15232f;
+      --navy-700: #1e3040;
+      --ink: #18242e;
+      --ink-2: #44535e;
+      --muted: #62717c;
+      --paper: #f3f5f7;
+      --surface: #ffffff;
+      --surface-2: #f8f9fb;
+      --tint: #eef2f5;
+      --line: #dfe4e8;
+      --line-2: #ebeef1;
+      --brass: #b4863f;
+      --brass-2: #8a6226;
+      --brass-soft: #f7f1e5;
+      --brass-line: #e6d6b8;
+      --active: #2b6e50;   --active-bg: #e7f2ec;   --active-solid: #3f8f6b;
+      --dormant: #78591f;  --dormant-bg: #f6eedd;  --dormant-solid: #c49b4c;
+      --unclear: #3a6584;  --unclear-bg: #e8f0f6;  --unclear-solid: #5b88a8;
+      --custody: #9a3f3b;  --custody-bg: #f8e9e8;  --custody-solid: #b85d58;
+      --shadow: 0 1px 2px rgba(15, 27, 38, .05), 0 12px 32px -16px rgba(15, 27, 38, .22);
+      --serif: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 14px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+    button, input, select { font: inherit; color: inherit; }
+    button, select { cursor: pointer; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+    .wrap { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .skip { position: absolute; left: -9999px; top: 8px; z-index: 100; padding: 8px 14px; border-radius: 6px; background: #fff; color: var(--navy-800); font-weight: 600; }
+    .skip:focus { left: 12px; }
+
+    /* ---------- Top bar ---------- */
+    .topbar { position: sticky; top: 0; z-index: 30; background: rgba(10, 19, 28, .95); backdrop-filter: saturate(140%) blur(10px); border-bottom: 1px solid rgba(255, 255, 255, .08); }
+    .topbar-in { height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: #f3f6f8; text-decoration: none; }
+    .brand-mark { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid rgba(232, 201, 143, .55); border-radius: 6px; color: #e8c98f; font: 700 12px var(--mono); }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .brand-name { font-size: 14px; font-weight: 650; letter-spacing: .01em; }
+    .brand-sub { font-size: 12px; color: #8fa0ab; }
+    .topnav { display: flex; align-items: center; gap: 4px; }
+    .topnav a { padding: 8px 12px; border-radius: 6px; color: #b8c4cc; font-size: 13px; text-decoration: none; white-space: nowrap; }
+    .brand-text { min-width: 0; }
+    .brand-name, .brand-sub { white-space: nowrap; }
+    .topnav a:hover { color: #fff; background: rgba(255, 255, 255, .07); }
+    .demo-pill { display: inline-flex; align-items: center; gap: 7px; margin-left: 10px; padding: 5px 11px; border: 1px solid rgba(214, 172, 104, .4); border-radius: 999px; color: #e3c28b; font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .demo-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #d6ac68; }
+
+    /* ---------- Hero ---------- */
+    .hero { position: relative; overflow: hidden; background: var(--navy-900); color: #f3f6f8; }
+    .globe { position: absolute; right: -110px; top: -90px; width: 600px; height: 600px; color: #fff; opacity: .075; transform: rotate(-16deg); pointer-events: none; }
+    .hero-in { position: relative; padding: 68px 0 120px; max-width: 1200px; }
+    h1 { margin: 0; max-width: 760px; font: 600 clamp(36px, 5vw, 58px)/1.04 var(--serif); letter-spacing: -.02em; }
+    .hero-lede { max-width: 640px; margin: 20px 0 0; color: #b9c6ce; font-size: 16px; line-height: 1.7; }
+    .hero-search { display: flex; max-width: 640px; margin-top: 32px; }
+    .hero-search input { flex: 1; min-width: 0; height: 52px; padding: 0 18px 0 46px; border: 0; border-radius: 8px 0 0 8px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2362717c' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 16px center; color: var(--ink); font-size: 15px; outline: none; }
+    .hero-search input::placeholder { color: #7d8a94; }
+    .hero-search input:focus-visible { box-shadow: inset 0 0 0 2px var(--brass); }
+    .hero-search button { height: 52px; padding: 0 22px; border: 0; border-radius: 0 8px 8px 0; background: var(--brass); color: #14100a; font-size: 14px; font-weight: 650; white-space: nowrap; }
+    .hero-search button:hover { background: #c4954a; }
+    .hero-facts { display: flex; flex-wrap: wrap; gap: 8px 40px; margin: 28px 0 0; }
+    .hero-facts dt { color: #8fa0ab; font-size: 12px; }
+    .hero-facts dd { margin: 2px 0 0; color: #eef2f5; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    /* ---------- Stats ---------- */
+    main { position: relative; padding-bottom: 8px; }
+    .stats { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: -64px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); }
+    .stat { padding: 22px 26px; border-right: 1px solid var(--line-2); }
+    .stat:last-child { border-right: 0; }
+    .stat-label { color: var(--muted); font-size: 13px; font-weight: 600; }
+    .stat-number { margin-top: 6px; color: var(--navy-800); font: 600 38px/1 var(--serif); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .stat-note { margin-top: 8px; color: var(--muted); font-size: 12.5px; }
+
+    .fiction-banner { display: flex; gap: 14px; align-items: flex-start; margin-top: 22px; padding: 14px 18px; background: var(--brass-soft); border: 1px solid var(--brass-line); border-left: 3px solid var(--brass); border-radius: 6px; color: #5e4b32; font-size: 13px; line-height: 1.6; }
+    .fiction-banner b { display: block; margin-bottom: 1px; color: #69491e; font-size: 13px; }
+    .banner-icon { flex: 0 0 22px; width: 22px; height: 22px; display: grid; place-items: center; margin-top: 1px; border: 1px solid #d9c6a7; border-radius: 50%; font: 700 12px var(--serif); }
+
+    /* ---------- Sections ---------- */
+    .section { margin-top: 64px; scroll-margin-top: 84px; }
+    .section-head { margin-bottom: 22px; }
+    h2 { margin: 0; color: var(--navy-800); font: 600 30px/1.15 var(--serif); letter-spacing: -.015em; }
+    .section-desc { max-width: 640px; margin: 8px 0 0; color: var(--muted); font-size: 14.5px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); }
+
+    /* ---------- Coverage ---------- */
+    .cov { display: grid; grid-template-columns: 1.3fr 1fr; }
+    .cov-col + .cov-col { border-left: 1px solid var(--line-2); }
+    .cov-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 18px 24px; border-bottom: 1px solid var(--line-2); }
+    .cov-head h3 { margin: 0; color: var(--navy-800); font-size: 15px; font-weight: 650; }
+    .cov-note { color: var(--muted); font-size: 12.5px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--muted); font-size: 12.5px; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .sw { display: inline-block; }
+    .sw.st-active { background: var(--active-solid); }
+    .sw.st-dormant { background: var(--dormant-solid); }
+    .sw.st-unclear { background: var(--unclear-solid); }
+    .sw.st-custody { background: var(--custody-solid); }
+    .legend .sw { width: 9px; height: 9px; border-radius: 2px; }
+    .cov-list { padding: 10px 12px 14px; }
+    .cov-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) 30px; gap: 18px; align-items: center; width: 100%; padding: 11px 12px; border: 0; border-radius: 8px; background: transparent; text-align: left; }
+    .cov-row:hover { background: var(--surface-2); }
+    .cov-name { color: var(--navy-800); font-size: 14px; font-weight: 650; line-height: 1.25; }
+    .cov-name small { display: block; margin-top: 2px; color: var(--muted); font-size: 12.5px; font-weight: 400; }
+    .cov-track { height: 12px; border-radius: 6px; background: var(--paper); }
+    .cov-bar { display: flex; gap: 2px; height: 100%; min-width: 10px; border-radius: 6px; overflow: hidden; }
+    .cov-bar i { display: block; flex: 1 1 0; height: 100%; }
+    .cov-count { color: var(--navy-800); font-size: 15px; font-weight: 650; text-align: right; font-variant-numeric: tabular-nums; }
+    .reg-list { padding: 4px 24px 12px; }
+    .reg-group { padding: 14px 0; border-bottom: 1px solid var(--line-2); }
+    .reg-group:last-child { border-bottom: 0; }
+    .reg-title { margin-bottom: 8px; color: var(--ink-2); font-size: 13px; font-weight: 650; }
+    .reg-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .reg-chip { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 5px 0 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink-2); font-size: 13px; font-weight: 550; }
+    .reg-chip b { min-width: 20px; height: 20px; display: grid; place-items: center; border-radius: 999px; background: var(--paper); color: var(--muted); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+    .reg-chip:hover { border-color: var(--brass); color: var(--navy-800); }
+
+    /* ---------- Directory ---------- */
+    .dir { --gutter: 210px; --cols: 76px minmax(0, 1.5fr) minmax(0, 1.35fr) 88px 132px 92px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); overflow: hidden; }
+    .tabs { display: flex; gap: 6px; padding: 14px 20px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: thin; }
+    .tab { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 8px 0 15px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink-2); font-size: 13px; font-weight: 600; }
+    .tab span { min-width: 22px; height: 22px; display: grid; place-items: center; padding: 0 6px; border-radius: 999px; background: var(--paper); color: var(--muted); font-size: 12px; font-weight: 650; font-variant-numeric: tabular-nums; }
+    .tab:hover { border-color: #b9c4cc; }
+    .tab[aria-pressed="true"] { border-color: var(--navy-800); background: var(--navy-800); color: #fff; }
+    .tab[aria-pressed="true"] span { background: rgba(255, 255, 255, .16); color: #fff; }
+    .tab.is-empty:not([aria-pressed="true"]) { opacity: .55; }
+
+    .filters { display: grid; grid-template-columns: minmax(220px, 1.7fr) repeat(4, minmax(0, 1fr)) auto; gap: 12px; padding: 16px 20px; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+    .field { min-width: 0; }
+    .field label { display: block; margin: 0 0 5px 1px; color: var(--ink-2); font-size: 12px; font-weight: 600; }
+    .field input, .field select { width: 100%; height: 40px; min-width: 0; padding: 0 12px; border: 1px solid #cdd6dc; border-radius: 6px; background-color: #fff; color: var(--ink); font-size: 13.5px; outline: none; }
+    .field input::placeholder { color: #86939d; }
+    .field.search input { padding-left: 36px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2362717c' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 12px center; }
+    .field select { appearance: none; -webkit-appearance: none; padding-right: 32px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2362717c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center; }
+    .field input:focus, .field select:focus { border-color: var(--brass); box-shadow: 0 0 0 3px rgba(180, 134, 63, .18); }
+    .reset-btn { align-self: end; height: 40px; padding: 0 16px; border: 1px solid #cdd6dc; border-radius: 6px; background: #fff; color: var(--ink-2); font-size: 13px; font-weight: 600; }
+    .reset-btn:hover:not(:disabled) { background: var(--paper); border-color: #aab7bf; }
+    .reset-btn:disabled { opacity: .45; cursor: not-allowed; }
+
+    .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; padding: 12px 20px; border-bottom: 1px solid var(--line); }
+    .result-count { color: var(--muted); font-size: 13px; }
+    .result-count strong { color: var(--ink); font-weight: 650; }
+    .result-count span + span { margin-left: 14px; }
+    .bar-right { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; }
+    .seg-wrap { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; }
+    .seg { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+    .seg button { height: 30px; padding: 0 13px; border: 0; border-radius: 6px; background: transparent; color: var(--ink-2); font-size: 13px; font-weight: 600; }
+    .seg button:hover { color: var(--navy-800); }
+    .seg button[aria-pressed="true"] { background: #fff; color: var(--navy-800); box-shadow: 0 1px 2px rgba(15, 27, 38, .12); }
+    .link-btn { padding: 6px 4px; border: 0; background: none; color: var(--brass-2); font-size: 13px; font-weight: 650; }
+    .link-btn:hover { text-decoration: underline; }
+
+    /* column header */
+    .cols-wrap { background: var(--surface-2); border-bottom: 1px solid var(--line); }
+    .cols-wrap.has-gutter { display: grid; grid-template-columns: var(--gutter) minmax(0, 1fr); }
+    .cols-gutter { padding: 10px 20px; border-right: 1px solid var(--line-2); }
+    .cols-gutter, .cols { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .cols { display: grid; grid-template-columns: var(--cols); gap: 14px; align-items: center; padding: 10px 20px; }
+    .cols > .c { color: inherit; font-size: inherit; font-variant-numeric: normal; }
+    .cols > .c-go::before { display: none; }
+
+    /* continent / status band (collapsible) */
+    .grp { border-bottom: 1px solid var(--line); }
+    .grp:last-child { border-bottom: 0; }
+    .band { display: flex; align-items: center; gap: 12px; padding: 16px 20px; background: var(--tint); box-shadow: inset 3px 0 0 var(--brass); list-style: none; cursor: pointer; user-select: none; }
+    .band::-webkit-details-marker { display: none; }
+    .band:hover { background: #e7edf1; }
+    .chev { flex: 0 0 14px; width: 14px; height: 14px; color: var(--muted); transition: transform .18s; }
+    .chev::before { content: ""; display: block; width: 7px; height: 7px; margin: 3px 0 0 1px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); }
+    details[open] > .band .chev { transform: rotate(90deg); }
+    .band-title { color: var(--navy-800); font: 600 21px/1.2 var(--serif); letter-spacing: -.01em; }
+    .band-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .band-tag { color: var(--muted); font-size: 13px; }
+    .band-meta { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 20px; margin-left: auto; color: var(--muted); font-size: 13px; }
+    .band-meta span { white-space: nowrap; }
+
+    /* region sub-band */
+    .subband { display: flex; align-items: baseline; gap: 12px; padding: 9px 20px; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); background: var(--surface-2); }
+    .grp-body > .subband:first-child { border-top: 0; }
+    .subband h4 { margin: 0; color: var(--ink-2); font-size: 13px; font-weight: 700; }
+    .subband .sub-count { margin-left: auto; color: var(--muted); font-size: 12.5px; }
+
+    /* country block: label gutter + record rows */
+    .cblock { display: grid; grid-template-columns: var(--gutter) minmax(0, 1fr); border-top: 1px solid var(--line-2); }
+    .cols-wrap + .cblock, .subband + .cblock, .grp-body > .cblock:first-child { border-top: 0; }
+    .clabel { display: flex; align-items: flex-start; gap: 12px; padding: 16px 20px; border-right: 1px solid var(--line-2); background: var(--surface-2); }
+    .iso { flex: 0 0 auto; min-width: 34px; height: 24px; display: grid; place-items: center; padding: 0 6px; border: 1px solid var(--line); border-radius: 4px; background: #fff; color: var(--navy-700); font-size: 11.5px; font-weight: 700; letter-spacing: .03em; }
+    .cname { margin: 0; color: var(--navy-800); font-size: 14px; font-weight: 650; line-height: 1.3; }
+    .csub { margin-top: 2px; color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+
+    .rows { margin: 0; padding: 0; list-style: none; min-width: 0; }
+    .rec { display: grid; grid-template-columns: var(--cols); gap: 14px; align-items: center; padding: 14px 20px; cursor: pointer; transition: background .12s; }
+    .rec + .rec { border-top: 1px solid var(--line-2); }
+    .rec:hover { background: #f8fafb; }
+    .c { min-width: 0; }
+    .file-id { color: var(--muted); font: 12px var(--mono); }
+    .alias-btn { padding: 0; border: 0; background: none; color: var(--navy-800); font-size: 14px; font-weight: 700; letter-spacing: .01em; text-align: left; }
+    .rec:hover .alias-btn { color: var(--brass-2); }
+    .sub { margin-top: 2px; color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+    .loc { color: var(--ink-2); font-size: 13px; line-height: 1.4; }
+    .pill { display: inline-block; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink-2); font-size: 12px; font-weight: 600; }
+    .chip { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 650; white-space: nowrap; }
+    .chip i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .chip.st-active { color: var(--active); background: var(--active-bg); }
+    .chip.st-dormant { color: var(--dormant); background: var(--dormant-bg); }
+    .chip.st-unclear { color: var(--unclear); background: var(--unclear-bg); }
+    .chip.st-custody { color: var(--custody); background: var(--custody-bg); }
+    .c-date { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    .c-go { color: #9aa6af; }
+    .c-go::before { content: ""; display: block; width: 7px; height: 7px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); }
+    .rec:hover .c-go { color: var(--brass); }
+
+    .empty { padding: 56px 20px; color: var(--muted); text-align: center; font-size: 14px; }
+    .empty strong { display: block; margin-bottom: 4px; color: var(--ink); font: 600 18px var(--serif); }
+    .dir-foot { display: flex; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; padding: 12px 20px; border-top: 1px solid var(--line); background: var(--surface-2); color: var(--muted); font-size: 12.5px; }
+
+    /* ---------- Standards ---------- */
+    .std { display: grid; grid-template-columns: 1fr 1fr 1.2fr; }
+    .std-col { padding: 26px 28px; }
+    .std-col + .std-col { border-left: 1px solid var(--line-2); }
+    .std-col h3 { margin: 0 0 12px; color: var(--navy-800); font-size: 15px; font-weight: 650; }
+    .std-col p { margin: 0; color: var(--ink-2); font-size: 13.5px; line-height: 1.75; }
+    .levels { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; }
+    .levels li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; padding-bottom: 16px; position: relative; }
+    .levels li:last-child { padding-bottom: 0; }
+    .levels li::before { content: ""; position: absolute; left: 4.5px; top: 18px; bottom: 0; width: 1px; background: var(--brass-line); }
+    .levels li:last-child::before { display: none; }
+    .levels li::after { content: ""; grid-column: 1; grid-row: 1; width: 10px; height: 10px; margin: 5px 0 0 0; border: 2px solid var(--brass); border-radius: 50%; background: #fff; }
+    .levels div { grid-column: 2; grid-row: 1; }
+    .levels b { display: block; color: var(--navy-800); font-size: 14px; }
+    .levels span { color: var(--muted); font-size: 13px; }
+    .defs { display: grid; gap: 14px; }
+    .def { display: grid; grid-template-columns: 138px 1fr; gap: 12px; align-items: start; color: var(--ink-2); font-size: 13px; line-height: 1.55; }
+
+
+
+    /* ---------- Superhuman / superhumanoid individual register ---------- */
+    .anomaly-notice { display:flex; gap:14px; align-items:flex-start; margin:18px 0 18px; padding:16px 18px; border:1px solid var(--line); border-left:3px solid var(--brass); border-radius:7px; background:#fff; color:var(--ink-2); font-size:13px; line-height:1.7; }
+    .anomaly-notice strong { color:var(--navy-800); font-size:13px; }
+    .anomaly-notice-mark { flex:0 0 22px; width:22px; height:22px; display:grid; place-items:center; border:1px solid var(--brass-line); border-radius:50%; color:var(--brass-2); font:700 12px var(--serif); }
+    .anomaly-overview { display:grid; grid-template-columns:repeat(3,1fr); margin-bottom:16px; border:1px solid var(--line); border-radius:9px; background:#fff; box-shadow:var(--shadow); }
+    .anomaly-overview > div { display:flex; flex-direction:column; padding:17px 22px; }
+    .anomaly-overview > div + div { border-left:1px solid var(--line-2); }
+    .overview-label { color:var(--muted); font-size:12px; font-weight:650; }
+    .anomaly-overview strong { margin-top:3px; color:var(--navy-800); font:600 30px/1.1 var(--serif); font-variant-numeric:tabular-nums; }
+    .anomaly-overview small { margin-top:5px; color:var(--muted); font-size:12px; }
+    .anomaly-browser { overflow:hidden; }
+    .anomaly-browser-head { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; padding:20px 22px; border-bottom:1px solid var(--line-2); }
+    .anomaly-browser-head h3 { margin:0; color:var(--navy-800); font-size:16px; font-weight:700; }
+    .anomaly-browser-head p { margin:5px 0 0; color:var(--muted); font-size:13px; }
+    .collection-code { flex:0 0 auto; padding:5px 9px; border:1px solid var(--line); border-radius:4px; color:var(--muted); font:11px var(--mono); letter-spacing:.04em; }
+    .anomaly-filters { display:grid; grid-template-columns:minmax(220px,1.8fr) repeat(3,minmax(0,1fr)) auto; gap:12px; padding:16px 20px; background:var(--surface-2); border-bottom:1px solid var(--line); }
+    .anomaly-search { min-width:0; }
+    .anomaly-results-bar { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:11px 20px; border-bottom:1px solid var(--line-2); color:var(--muted); font-size:12.5px; }
+    .anomaly-results-bar strong { color:var(--ink); }
+    .anomaly-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; padding:18px; background:#fbfcfd; }
+    .anomaly-card { min-width:0; display:flex; flex-direction:column; padding:18px 19px 16px; border:1px solid var(--line); border-radius:8px; background:#fff; transition:border-color .12s, box-shadow .12s, transform .12s; }
+    .anomaly-card:hover { border-color:#c5b18c; box-shadow:0 8px 20px -16px rgba(15,27,38,.36); transform:translateY(-1px); }
+    .anomaly-card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .anomaly-file { color:var(--muted); font:11.5px var(--mono); }
+    .anomaly-class { display:inline-flex; align-items:center; padding:4px 9px; border:1px solid var(--line); border-radius:999px; background:var(--surface-2); color:var(--ink-2); font-size:11.5px; font-weight:650; }
+    .anomaly-class.superhumanoid { background:#eef2f5; border-color:#d9e1e7; color:#425d70; }
+    .anomaly-card h3 { margin:13px 0 2px; color:var(--navy-800); font:600 24px/1.15 var(--serif); letter-spacing:-.01em; }
+    .anomaly-location { color:var(--muted); font-size:12.5px; }
+    .anomaly-summary { margin:13px 0 14px; color:var(--ink-2); font-size:13px; line-height:1.7; }
+    .anomaly-meta { display:grid; grid-template-columns:1fr 1fr; gap:10px 14px; margin-top:auto; padding-top:13px; border-top:1px solid var(--line-2); }
+    .anomaly-meta div { min-width:0; }
+    .anomaly-meta span { display:block; color:var(--muted); font-size:11.5px; }
+    .anomaly-meta b { display:block; margin-top:2px; color:var(--ink); font-size:12.5px; font-weight:650; line-height:1.4; overflow-wrap:anywhere; }
+    .anomaly-card-bottom { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:15px; }
+    .anomaly-card-bottom .chip { max-width:65%; white-space:normal; }
+    .anomaly-open { padding:7px 11px; border:1px solid #d7c49f; border-radius:5px; background:#fbf8f1; color:#76531f; font-size:12px; font-weight:700; }
+    .anomaly-open:hover { border-color:var(--brass); background:var(--brass-soft); }
+    .anomaly-browser-foot { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:11px 20px; border-top:1px solid var(--line); background:var(--surface-2); color:var(--muted); font-size:12px; }
+    .profile-list { display:grid; gap:9px; }
+    .profile-item { padding:12px 14px; border:1px solid var(--line); border-radius:6px; background:var(--surface-2); }
+    .profile-item strong { display:block; margin-bottom:3px; color:var(--navy-800); font-size:13px; }
+    .profile-item span { display:block; color:var(--ink-2); font-size:13px; line-height:1.65; }
+    .profile-priority { margin-top:10px !important; padding:11px 13px; border-left:2px solid var(--brass); background:var(--brass-soft); color:#5e4b32 !important; }
+    .modal.subject-modal { width:min(860px,100%); }
+    .subject-modal .modal-body { padding-bottom:30px; }
+
+
+    /* ---------- Footer ---------- */
+    .footer { margin-top: 72px; background: var(--navy-950); color: #8fa0ab; }
+    .footer-in { display: flex; justify-content: space-between; gap: 24px; padding: 34px 0; font-size: 13px; line-height: 1.8; }
+    .footer strong { color: #e1e8ec; font-weight: 650; }
+    .footer-right { text-align: right; }
+
+    /* ---------- Record dossier ---------- */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(7, 13, 19, .66); backdrop-filter: blur(3px); }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: min(780px, 100%); max-height: min(90vh, 880px); overflow: auto; border-radius: 12px; background: #fff; box-shadow: 0 30px 90px rgba(0, 0, 0, .35); }
+    .modal-backdrop.open .modal { animation: pop .18s ease-out; }
+    @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.985); } }
+    .modal-head { padding: 26px 28px 22px; background: var(--navy-900); color: #fff; }
+    .modal-head-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+    .modal-overline { color: #d3aa71; font: 12px var(--mono); letter-spacing: .06em; }
+    .modal h3 { margin: 8px 0 6px; font: 600 28px/1.15 var(--serif); letter-spacing: -.015em; }
+    .modal-crumbs { color: #b3c0c8; font-size: 13px; }
+    .modal-close { flex: 0 0 34px; width: 34px; height: 34px; border: 1px solid #4a5b67; border-radius: 6px; background: transparent; color: #e6ecef; font-size: 20px; line-height: 1; }
+    .modal-close:hover { background: rgba(255, 255, 255, .1); }
+    .modal-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .modal-badge { padding: 4px 10px; border: 1px solid rgba(255, 255, 255, .24); border-radius: 999px; color: #e4eaed; font-size: 12px; font-weight: 600; }
+    .modal-body { padding: 8px 28px 26px; }
+    .dossier-section { margin-top: 22px; }
+    .dossier-section h4 { margin: 0 0 8px; color: var(--navy-800); font-size: 14px; font-weight: 700; }
+    .dossier-section p { margin: 0; color: var(--ink-2); font-size: 13.5px; line-height: 1.75; }
+    .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+    .detail { padding: 11px 13px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-2); }
+    .detail .key { color: var(--muted); font-size: 12px; }
+    .detail .value { margin-top: 3px; color: var(--ink); font-size: 13.5px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+    .reference-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .reference { padding: 4px 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface-2); color: var(--ink-2); font: 12px var(--mono); }
+    .history { display: grid; gap: 14px; margin: 10px 0 0 5px; padding-left: 18px; border-left: 1px solid var(--line); }
+    .history-item { position: relative; }
+    .history-item::before { content: ""; position: absolute; left: -23px; top: 6px; width: 8px; height: 8px; border: 2px solid #fff; border-radius: 50%; background: var(--brass); box-shadow: 0 0 0 1px var(--line); }
+    .history-date { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    .history-text { margin-top: 1px; color: var(--ink-2); font-size: 13.5px; }
+    .modal-foot { display: flex; justify-content: space-between; gap: 15px; margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--line-2); color: var(--muted); font-size: 12.5px; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1060px) {
+      .dir { --gutter: 180px; --cols: 76px minmax(0, 1.5fr) minmax(0, 1.3fr) 88px 132px 20px; }
+      .c-date { display: none; }
+    }
+    @media (max-width: 900px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(2) { border-right: 0; }
+      .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line-2); }
+      .cov, .std { grid-template-columns: 1fr; }
+      .cov-col + .cov-col, .std-col + .std-col { border-left: 0; border-top: 1px solid var(--line-2); }
+      .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .field.search, .reset-btn { grid-column: 1 / -1; }
+      .globe { opacity: .05; }
+      .demo-pill { display: none; }
+      .dir { --gutter: 0px; --cols: 76px minmax(0, 1.4fr) minmax(0, 1.3fr) 88px 132px 20px; }
+      .cblock { grid-template-columns: 1fr; }
+      .clabel { align-items: center; padding: 10px 20px; border-right: 0; border-bottom: 1px solid var(--line-2); }
+      .cols-wrap.has-gutter { grid-template-columns: 1fr; }
+      .cols-gutter { display: none; }
+    }
+    @media (max-width: 760px) {
+      .wrap { width: calc(100% - 32px); }
+      .topnav a { display: none; }
+      .hero-in { padding: 44px 0 100px; }
+      .dir { --gutter: 0px; }
+      .cols-wrap, .cols-wrap.has-gutter { display: none; }
+      .cblock { grid-template-columns: 1fr; }
+      .bar-right { width: 100%; justify-content: space-between; }
+      .seg-wrap { width: 100%; flex-direction: column; align-items: stretch; gap: 6px; }
+      .seg { width: 100%; }
+      .seg button { flex: 1; padding: 0 6px; }
+      .clabel { align-items: center; padding: 12px 16px; border-right: 0; border-bottom: 1px solid var(--line-2); }
+      .rec { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "ref status" "name name" "loc loc" "type date"; gap: 6px 12px; padding: 14px 16px; }
+      .c-ref { grid-area: ref; } .c-name { grid-area: name; } .c-loc { grid-area: loc; }
+      .c-type { grid-area: type; } .c-status { grid-area: status; justify-self: end; }
+      .c-date { display: block; grid-area: date; justify-self: end; align-self: center; }
+      .c-go { display: none; }
+      .band { flex-wrap: wrap; padding: 14px 16px; }
+      .band-meta { width: 100%; justify-content: flex-start; margin-left: 0; padding-left: 26px; }
+      .subband { padding: 9px 16px; }
+      .tabs, .filters, .bar, .dir-foot { padding-left: 16px; padding-right: 16px; }
+      .cov-row { grid-template-columns: 112px minmax(0, 1fr) 24px; gap: 12px; }
+      .cov-head, .std-col { padding-left: 20px; padding-right: 20px; }
+      .reg-list { padding-left: 20px; padding-right: 20px; }
+      .footer-in { flex-direction: column; gap: 10px; }
+      .footer-right { text-align: left; }
+      .modal-backdrop { padding: 10px; }
+      .modal-head, .modal-body { padding-left: 18px; padding-right: 18px; }
+      .modal-foot { flex-direction: column; gap: 4px; }
+      .def { grid-template-columns: 1fr; gap: 4px; }
+    }
+    @media (max-width: 560px) {
+      .demo-pill { display: none; }
+      .hero-search { flex-direction: column; gap: 10px; }
+      .hero-search input, .hero-search button { flex: none; width: 100%; border-radius: 8px; }
+      .stat { padding: 16px 18px; }
+      .stat-number { font-size: 30px; }
+      .section { margin-top: 48px; }
+      h2 { font-size: 26px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .modal-backdrop.open .modal { animation: none; }
+      .chev, .rec { transition: none; }
+    }
+
+    @media (max-width: 900px) {
+      .anomaly-filters { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .anomaly-search, #anomalyReset { grid-column:1 / -1; }
+      .anomaly-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width: 620px) {
+      .anomaly-overview { grid-template-columns:1fr; }
+      .anomaly-overview > div + div { border-left:0; border-top:1px solid var(--line-2); }
+      .anomaly-filters { grid-template-columns:1fr; padding:14px 16px; }
+      .anomaly-search, #anomalyReset { grid-column:auto; }
+      .anomaly-grid { grid-template-columns:1fr; padding:12px; }
+      .anomaly-browser-head { flex-direction:column; padding:17px 16px; }
+      .anomaly-results-bar, .anomaly-browser-foot { padding-left:16px; padding-right:16px; }
+    }
+
+  
+    /* ---------- Refined monochrome / signal-blue / yellow identity ---------- */
+    :root {
+      --navy-950:#090b0e; --navy-900:#101317; --navy-800:#171b20; --navy-700:#252b33;
+      --ink:#171a1f; --ink-2:#414852; --muted:#69727d;
+      --paper:#f4f5f6; --surface:#fff; --surface-2:#f8f9fa; --tint:#eef1f4;
+      --line:#dce0e4; --line-2:#eceff1;
+      --brass:#f2c400; --brass-2:#c69f00; --brass-soft:#fff9dc; --brass-line:#f0df8b;
+      --active:#176b48; --active-bg:#e7f4ed; --active-solid:#239563;
+      --dormant:#876600; --dormant-bg:#fff6d8; --dormant-solid:#e2b900;
+      --unclear:#145b9b; --unclear-bg:#e8f2fb; --unclear-solid:#3487c9;
+      --custody:#9c3535; --custody-bg:#faeaea; --custody-solid:#c65a5a;
+      --shadow:0 1px 2px rgba(10,14,20,.04),0 10px 28px -18px rgba(10,14,20,.22);
+      --serif:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+      --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    }
+    body { background:#f5f6f7; letter-spacing:-.006em; }
+    .topbar { background:rgba(10,12,15,.97); border-bottom:1px solid #292e35; }
+    .brand-mark { border:0; border-radius:7px; background:var(--brass); color:#101317; font-weight:850; }
+    .brand-name { letter-spacing:-.025em; }
+    .brand-sub { color:#9ca5af; }
+    .topnav a { border-radius:5px; }
+    .topnav a:hover { color:#fff; background:#242a32; }
+    .demo-pill { border-color:#4b4b35; background:rgba(242,196,0,.08); color:#f5d84c; }
+    .demo-pill::before { background:#f2c400; }
+    .hero { background:#101317; border-bottom:4px solid var(--brass); }
+    .hero::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:.16; background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px); background-size:42px 42px; mask-image:linear-gradient(90deg,#000,transparent 78%); }
+    .hero-in { padding:76px 0 116px; }
+    h1 { max-width:820px; font-size:clamp(38px,5.4vw,64px); font-weight:760; letter-spacing:-.055em; line-height:1.02; }
+    .hero-lede { max-width:700px; color:#b9c1ca; font-size:16px; }
+    .hero-search input { border-radius:5px 0 0 5px; }
+    .hero-search input:focus-visible { box-shadow:inset 0 0 0 2px #2f8bd3; }
+    .hero-search button { border-radius:0 5px 5px 0; background:var(--brass); color:#101317; font-weight:750; }
+    .hero-search button:hover { background:#ffda24; }
+    .stats { border-radius:8px; box-shadow:0 12px 34px -22px rgba(0,0,0,.35); }
+    .stat { padding:24px 26px; }
+    .stat-number { color:#11161c; font-size:40px; font-weight:750; letter-spacing:-.06em; }
+    .stat-label { color:#414852; font-size:12px; font-weight:750; letter-spacing:.055em; text-transform:uppercase; }
+    .fiction-banner { background:#fff9df; border-color:#f0df8b; border-left:4px solid #e2b900; border-radius:6px; color:#554a1e; }
+    .fiction-banner b { color:#3b3212; }
+    .banner-icon { background:#f5df76; border-color:#e2c84e; color:#24200f; }
+    .section { margin-top:70px; }
+    h2 { color:#15191f; font-size:clamp(25px,3vw,32px); font-weight:760; letter-spacing:-.045em; }
+    .section-desc { color:#68727d; }
+    .panel,.dir { border-radius:8px; box-shadow:var(--shadow); }
+    .cov-head h3 { color:#171b20; }
+    .cov-row:hover { background:#f1f6fb; }
+    .cov-name,.cov-count { color:#171b20; }
+    .reg-chip:hover { border-color:#2f82c5; color:#145b9b; }
+    .tab { border-radius:5px; }
+    .tab[aria-pressed="true"] { border-color:#155f9e; background:#155f9e; }
+    .filters { background:#f7f8f9; }
+    .field input:focus,.field select:focus { border-color:#2f82c5; box-shadow:0 0 0 3px rgba(47,130,197,.12); outline:0; }
+    .reset-btn,.link-btn,.seg button { border-radius:5px; }
+    .anomaly-card { border-radius:7px; box-shadow:0 1px 2px rgba(0,0,0,.03); }
+    .anomaly-card:hover { border-color:#a9c6dc; box-shadow:0 8px 22px -18px rgba(13,75,125,.4); transform:translateY(-1px); }
+    .anomaly-class { background:#eaf3fb; color:#155f9e; }
+    .anomaly-class.superhumanoid { background:#fff6d5; color:#806300; }
+    .anomaly-open { background:#15191f; border-color:#15191f; color:#fff; border-radius:5px; }
+    .anomaly-open:hover { background:#155f9e; border-color:#155f9e; }
+    .modal-card { border-radius:9px; }
+    .modal-head { background:#11161c; }
+    .modal-badge { border-radius:4px; }
+    .reference { border-radius:4px; }
+    footer { border-top:1px solid #dce0e4; }
+    @media (max-width:760px) {
+      .wrap { width:min(100% - 30px,1200px); }
+      .hero-in { padding:54px 0 96px; }
+      .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .stat:nth-child(2) { border-right:0; }
+      .stat:nth-child(-n+2) { border-bottom:1px solid var(--line-2); }
+      .topbar-in { height:auto; min-height:60px; padding:10px 0; align-items:flex-start; }
+      .topnav { max-width:58%; overflow-x:auto; }
+      .demo-pill { display:none; }
+    }
+
+  </style>
+</head>
+<body>
+  <a class="skip" href="#directory">Skip to the directory</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">IR</span>
+        <span class="brand-text"><span class="brand-name">International Records Office</span><span class="brand-sub">International Vigilante Registry</span></span>
+      </a>
+      <nav class="topnav" aria-label="Main navigation">
+        <a href="#coverage">Coverage</a>
+        <a href="#directory">People &amp; networks</a>
+        <a href="#anomalous">Enhanced individuals</a>
+        <a href="#standards">Record standards</a>
+        <a href="#about">About</a>
+        <span class="demo-pill">Demonstration portal</span>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <svg class="globe" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+      <defs><clipPath id="globeClip"><circle cx="200" cy="200" r="190"/></clipPath></defs>
+      <circle cx="200" cy="200" r="190"/>
+      <g clip-path="url(#globeClip)">
+        <ellipse cx="200" cy="200" rx="190" ry="34"/>
+        <ellipse cx="200" cy="105" rx="165" ry="30"/>
+        <ellipse cx="200" cy="295" rx="165" ry="30"/>
+        <ellipse cx="200" cy="48" rx="114" ry="18"/>
+        <ellipse cx="200" cy="352" rx="114" ry="18"/>
+        <ellipse cx="200" cy="200" rx="62" ry="190"/>
+        <ellipse cx="200" cy="200" rx="128" ry="190"/>
+        <line x1="200" y1="10" x2="200" y2="390"/>
+      </g>
+    </svg>
+    <div class="wrap hero-in">
+      <h1>International Hero &amp; Vigilante Index</h1>
+      <p class="hero-lede">A cross-border reference index documenting independent heroes, vigilantes, organized networks, and individuals with extraordinary or non-baseline traits. Browse person-level files across jurisdictions, from ordinary people making a difference to enhanced and superhuman individuals.</p>
+      <form class="hero-search" id="heroSearch" role="search">
+        <label class="sr-only" for="heroQuery">Search the register</label>
+        <input id="heroQuery" type="search" placeholder="Search by alias, file number, capability, country or region" autocomplete="off">
+        <button type="submit">Search the index</button>
+      </form>
+      <dl class="hero-facts">
+        <div><dt>Collection code</dt><dd>IR-04 / IVR</dd></div>
+        <div><dt>Register last updated</dt><dd id="updatedMeta">&nbsp;</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="stats" aria-label="Register summary">
+      <div class="stat"><div class="stat-label">Hero &amp; vigilante files</div><div class="stat-number" id="totalCount">15</div><div class="stat-note">Entries in this sample</div></div>
+      <div class="stat"><div class="stat-label">Countries</div><div class="stat-number" id="countryCount">15</div><div class="stat-note" id="continentNote">Across 6 continents</div></div>
+      <div class="stat"><div class="stat-label">Reported active</div><div class="stat-number" id="activeCount">7</div><div class="stat-note">Based on fictional reports</div></div>
+      <div class="stat"><div class="stat-label">Networks</div><div class="stat-number" id="networkCount">3</div><div class="stat-note">Collectives or loosely linked groups</div></div>
+    </div>
+
+    <div class="fiction-banner" role="note">
+      <div class="banner-icon" aria-hidden="true">i</div>
+      <div><b>Fictional project notice</b>This site is a world-building prop. All aliases, subjects, records, references, and incidents shown here are invented. It is not operated by a government, police service, or international organization, and it does not identify real people.</div>
+    </div>
+
+    <section class="section" id="coverage" aria-labelledby="coverageTitle">
+      <div class="section-head">
+        <h2 id="coverageTitle">Coverage by continent and region</h2>
+        <p class="section-desc">Records are grouped by continent, then by world region and country. Select a continent or region to open it in the directory.</p>
+      </div>
+      <div class="panel cov">
+        <div class="cov-col">
+          <div class="cov-head"><h3>Records by continent</h3><div class="legend" id="legend"></div></div>
+          <div class="cov-list" id="coverageList"></div>
+        </div>
+        <div class="cov-col">
+          <div class="cov-head"><h3>Regions represented</h3><span class="cov-note">Number of records per region</span></div>
+          <div class="reg-list" id="regionList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="directory" aria-labelledby="directoryTitle">
+      <div class="section-head">
+        <h2 id="directoryTitle">Hero &amp; vigilante directory</h2>
+        <p class="section-desc">Browse independent heroes, non-powered vigilantes and affiliated networks by geography. Search and filter the index, then select any entry to open its full record.</p>
+      </div>
+      <div class="dir">
+        <div class="tabs" id="continentTabs" role="group" aria-label="Filter by continent"></div>
+        <div class="filters">
+          <div class="field search"><label for="searchInput">Keyword search</label><input id="searchInput" type="search" placeholder="e.g. New Losanti, digital investigations" autocomplete="off"></div>
+          <div class="field"><label for="regionFilter">Region</label><select id="regionFilter"></select></div>
+          <div class="field"><label for="countryFilter">Country</label><select id="countryFilter"></select></div>
+          <div class="field"><label for="statusFilter">Record status</label><select id="statusFilter"><option value="">All statuses</option><option value="Reported active">Reported active</option><option value="Dormant">Dormant</option><option value="Unconfirmed">Unconfirmed</option><option value="In custody">In custody</option></select></div>
+          <div class="field"><label for="typeFilter">Subject type</label><select id="typeFilter"><option value="">All types</option><option value="Individual">Individual</option><option value="Network">Network</option></select></div>
+          <button class="reset-btn" id="clearFilters" type="button">Reset filters</button>
+        </div>
+        <div class="bar">
+          <div class="result-count" id="resultCount" aria-live="polite"></div>
+          <div class="bar-right">
+            <button class="link-btn" id="toggleAll" type="button">Collapse all</button>
+            <div class="seg-wrap"><span>Group by</span>
+              <div class="seg" id="modeSeg" role="group" aria-label="Group records by">
+                <button type="button" data-mode="continent" aria-pressed="true">Continent</button>
+                <button type="button" data-mode="region" aria-pressed="false">Region</button>
+                <button type="button" data-mode="country" aria-pressed="false">Country</button>
+                <button type="button" data-mode="status" aria-pressed="false">Status</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="results"><noscript><div class="empty">The index needs JavaScript to display its records.</div></noscript></div>
+        <div class="empty" id="emptyState" hidden><strong>No records match these filters</strong>Try a different keyword, or reset the filters to see the whole register.</div>
+        <div class="dir-foot"><span>Sample index · no live reporting connection</span><span>Fictional data covering powered and non-powered subjects</span></div>
+      </div>
+    </section>
+
+
+    <section class="section" id="anomalous" aria-labelledby="anomalousTitle">
+      <div class="section-head">
+        <h2 id="anomalousTitle">Enhanced &amp; Superhumanoid Individual Register</h2>
+        <p class="section-desc">Person-level files covering human-origin individuals with extraordinary abilities and sentient humanlike persons with non-baseline biology. These profiles complement the main directory, which includes non-powered heroes and vigilantes.</p>
+      </div>
+
+      <div class="anomaly-notice" role="note">
+        <span class="anomaly-notice-mark" aria-hidden="true">i</span>
+        <div><strong>Classification note</strong><br>“Superhuman” describes a human-origin individual with one or more anomalous traits. “Superhumanoid” describes a sentient, humanlike individual with a non-baseline biological phenotype. These labels describe the fictional archive’s taxonomy only; they do not indicate character, intent, legal status, or danger.</div>
+      </div>
+
+      <div class="anomaly-overview" aria-label="Anomalous register totals">
+        <div><span class="overview-label">Individual files</span><strong id="anomalyTotal">13</strong><small>Distinct person-level records</small></div>
+        <div><span class="overview-label">Superhumans</span><strong id="superhumanTotal">8</strong><small>Human-origin anomalous individuals</small></div>
+        <div><span class="overview-label">Superhumanoids</span><strong id="superhumanoidTotal">5</strong><small>Non-baseline humanlike persons</small></div>
+      </div>
+
+      <div class="anomaly-browser panel">
+        <div class="anomaly-browser-head">
+          <div><h3>Individual records</h3><p>Search by designation, capability, personal account, jurisdiction, or file reference.</p></div>
+          <span class="collection-code">SERIES / A-17</span>
+        </div>
+        <div class="anomaly-filters">
+          <div class="field anomaly-search"><label for="anomalySearch">Keyword search</label><input id="anomalySearch" type="search" placeholder="e.g. sensory perception, New Losanti, IVX-001" autocomplete="off"></div>
+          <div class="field"><label for="anomalyClassFilter">Classification</label><select id="anomalyClassFilter"><option value="">All classifications</option><option value="Superhuman">Superhuman</option><option value="Superhumanoid">Superhumanoid</option></select></div>
+          <div class="field"><label for="anomalyCountryFilter">Jurisdiction</label><select id="anomalyCountryFilter"><option value="">All jurisdictions</option></select></div>
+          <div class="field"><label for="anomalyStatusFilter">File status</label><select id="anomalyStatusFilter"><option value="">All statuses</option><option value="Reported active">Reported active</option><option value="Dormant">Dormant</option><option value="Unconfirmed">Unconfirmed</option><option value="In custody">In custody</option></select></div>
+          <button class="reset-btn" id="anomalyReset" type="button">Reset filters</button>
+        </div>
+        <div class="anomaly-results-bar"><span id="anomalyResultCount" aria-live="polite"></span><span>Records are fictional and independently authored</span></div>
+        <div class="anomaly-grid" id="anomalyResults"></div>
+        <div class="empty" id="anomalyEmpty" hidden><strong>No individual files match</strong>Try another keyword or reset the filters.</div>
+        <div class="anomaly-browser-foot"><span>Individual dossiers contain narrative details and assessment notes.</span><span>Not a live or official registry.</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="standards" aria-labelledby="standardsTitle">
+      <div class="section-head">
+        <h2 id="standardsTitle">Record standards</h2>
+        <p class="section-desc">How the register is organized, what a listing does and does not mean, and how status labels are used.</p>
+      </div>
+      <div class="panel std">
+        <div class="std-col">
+          <h3>How records are organized</h3>
+          <ol class="levels">
+            <li><div><b>Continent</b><span>The top-level grouping, used for coverage counts.</span></div></li>
+            <li><div><b>Region</b><span>A sub-continental area, such as Western Europe or Southern Asia.</span></div></li>
+            <li><div><b>Country</b><span>The jurisdiction in which the file is held.</span></div></li>
+            <li><div><b>Locality</b><span>The city and local area named in the file.</span></div></li>
+          </ol>
+        </div>
+        <div class="std-col">
+          <h3>Scope and limitations</h3>
+          <p>This sample register groups fictional public references by subject designation and jurisdiction. A listing is not a finding of guilt, an endorsement of vigilantism, or proof that an event occurred. The index covers both non-powered individuals and persons with extraordinary or non-baseline traits. Names, locations within the fictional setting, reference codes, and review notes are invented for narrative use. Status labels describe the state of each fictional file, not a real-time assessment.</p>
+        </div>
+        <div class="std-col">
+          <h3>Status definitions</h3>
+          <div class="defs">
+            <div class="def"><span><span class="chip st-active"><i></i>Reported active</span></span><span>Recent fictional references suggest continued activity; independent confirmation is not implied.</span></div>
+            <div class="def"><span><span class="chip st-dormant"><i></i>Dormant</span></span><span>No recent references appear in the sample record.</span></div>
+            <div class="def"><span><span class="chip st-unclear"><i></i>Unconfirmed</span></span><span>Available accounts are inconsistent or too limited to establish a current status.</span></div>
+            <div class="def"><span><span class="chip st-custody"><i></i>In custody</span></span><span>The fictional narrative records a detention; no real-world event is represented.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="about">
+    <div class="wrap footer-in">
+      <div><strong>International Records Office</strong><br>International Hero &amp; Vigilante Index, Series IVR-04</div>
+      <div class="footer-right">Independent fictional world-building project<br>Demonstration data only. Not an official resource.</div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="recordModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <section class="modal">
+      <div class="modal-head">
+        <div class="modal-head-row">
+          <div>
+            <div class="modal-overline" id="modalId">FILE REFERENCE / IVR-000</div>
+            <h3 id="modalTitle">Subject designation</h3>
+            <div class="modal-crumbs" id="modalCrumbs"></div>
+          </div>
+          <button class="modal-close" id="closeModal" type="button" aria-label="Close record">&times;</button>
+        </div>
+        <div class="modal-badges" id="modalBadges"></div>
+      </div>
+      <div class="modal-body">
+        <div class="dossier-section"><h4>Location</h4><div class="detail-grid" id="locGrid"></div></div>
+        <div class="dossier-section"><h4>Record details</h4><div class="detail-grid" id="detailGrid"></div></div>
+        <div class="dossier-section"><h4>Record summary</h4><p id="modalSummary"></p></div>
+        <div class="dossier-section"><h4>Assessment notes</h4><p id="modalNotes"></p></div>
+        <div class="dossier-section"><h4>Internal reference codes</h4><div class="reference-list" id="modalReferences"></div></div>
+        <div class="dossier-section"><h4>File history</h4><div class="history" id="modalHistory"></div></div>
+        <div class="modal-foot"><span>Fictional sample record, not for operational use</span><span id="modalUpdated">Last reviewed</span></div>
+      </div>
+    </section>
+  </div>
+
+
+  <div class="modal-backdrop" id="subjectModal" role="dialog" aria-modal="true" aria-labelledby="subjectModalTitle" aria-hidden="true">
+    <section class="modal subject-modal">
+      <div class="modal-head">
+        <div class="modal-head-row">
+          <div>
+            <div class="modal-overline" id="subjectModalId">INDIVIDUAL FILE / IVX-000</div>
+            <h3 id="subjectModalTitle">Individual designation</h3>
+            <div class="modal-crumbs" id="subjectModalCrumbs"></div>
+          </div>
+          <button class="modal-close" id="closeSubjectModal" type="button" aria-label="Close individual file">&times;</button>
+        </div>
+        <div class="modal-badges" id="subjectModalBadges"></div>
+      </div>
+      <div class="modal-body">
+        <div class="dossier-section"><h4>Individual particulars</h4><div class="detail-grid" id="subjectFacts"></div></div>
+        <div class="dossier-section"><h4>Personal background</h4><p id="subjectBackground"></p></div>
+        <div class="dossier-section"><h4>Origin account</h4><p id="subjectOrigin"></p></div>
+        <div class="dossier-section"><h4>Power set</h4><div class="profile-list" id="subjectPowerSet"></div></div>
+        <div class="dossier-section"><h4>Observed manifestations</h4><div class="profile-list" id="subjectAbilities"></div></div>
+        <div class="dossier-section"><h4>Known limitations and costs</h4><p id="subjectLimits"></p></div>
+        <div class="dossier-section"><h4>Individual profile &amp; stated priorities</h4><p id="subjectPersonality"></p><p class="profile-priority" id="subjectPriorities"></p></div>
+        <div class="dossier-section"><h4>Public record and current assessment</h4><p id="subjectPublicRecord"></p></div>
+        <div class="dossier-section"><h4>Affiliations and associations</h4><p id="subjectAffiliation"></p></div>
+        <div class="dossier-section"><h4>Cross-references</h4><div class="reference-list" id="subjectReferences"></div></div>
+        <div class="dossier-section"><h4>File history</h4><div class="history" id="subjectHistory"></div></div>
+        <div class="modal-foot"><span>Fictional individual dossier. No real person is represented.</span><span id="subjectModalUpdated">Last reviewed</span></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // All names, records, references, and events below are fictional.
+
+    const CONTINENTS = ["North America", "South America", "Europe", "Asia", "Africa", "Oceania"];
+    const STATUSES = ["Reported active", "Dormant", "Unconfirmed", "In custody"];
+    const STATUS_CLASS = { "Reported active": "active", "Dormant": "dormant", "Unconfirmed": "unclear", "In custody": "custody" };
+    const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+    // One geography entry per country keeps every record consistent.
+    // To add a record for a new country, add the country here first.
+    const GEO = {
+      "United States":  { iso: "US", continent: "North America", region: "Northern America" },
+      "Canada":         { iso: "CA", continent: "North America", region: "Northern America" },
+      "Mexico":         { iso: "MX", continent: "North America", region: "Mexico & Central America" },
+      "Brazil":         { iso: "BR", continent: "South America", region: "Eastern South America" },
+      "United Kingdom": { iso: "GB", continent: "Europe", region: "Northern Europe" },
+      "France":         { iso: "FR", continent: "Europe", region: "Western Europe" },
+      "Germany":        { iso: "DE", continent: "Europe", region: "Western Europe" },
+      "Netherlands":    { iso: "NL", continent: "Europe", region: "Western Europe" },
+      "Italy":          { iso: "IT", continent: "Europe", region: "Southern Europe" },
+      "Japan":          { iso: "JP", continent: "Asia", region: "Eastern Asia" },
+      "South Korea":    { iso: "KR", continent: "Asia", region: "Eastern Asia" },
+      "India":          { iso: "IN", continent: "Asia", region: "Southern Asia" },
+      "Egypt":          { iso: "EG", continent: "Africa", region: "Northern Africa" },
+      "South Africa":   { iso: "ZA", continent: "Africa", region: "Southern Africa" },
+      "Australia":      { iso: "AU", continent: "Oceania", region: "Australia & New Zealand" }
+    };
+
+    const records = [
+      {
+        id: "IVR-001", alias: "THE NIGHT AUDITOR", type: "Individual", country: "United States", locality: "New Losanti, Ohio River Corridor", activity: "Evidence disclosure", status: "Reported active", firstRecorded: "14 Feb 2021", lastReviewed: "21 Nov 2026", confidence: "Limited", identity: "Not established", affiliation: "No confirmed affiliation", references: ["NLR-21-044", "PRESS-24-018", "IVR-RV-006"],
+        summary: "An alias appearing in fictional accounts of anonymous evidence deliveries to local newsrooms in the New Losanti metropolitan area. The material is generally described as relating to municipal contracting and riverfront redevelopment. No direct public statement has been authenticated within the setting.",
+        notes: "Several accounts use the same designation, but the register does not assume that they refer to one person. The listed identity remains unknown. The record is retained because the alias recurs across separate fictional publications.",
+        history: [{date:"21 Nov 2026", text:"Routine review completed; no new independently corroborated entry added."},{date:"08 Jun 2024", text:"Two fictional press references cross-indexed under the same alias."},{date:"14 Feb 2021", text:"Initial mention entered into the sample register."}]
+      },
+      {
+        id: "IVR-002", alias: "GREY FOX", type: "Individual", country: "Canada", locality: "Montréal, Québec", activity: "Community intervention", status: "Reported active", firstRecorded: "03 Sep 2019", lastReviewed: "12 Oct 2026", confidence: "Moderate", identity: "Not established", affiliation: "No confirmed affiliation", references: ["QC-19-112", "CIV-22-031"],
+        summary: "A recurring designation in fictional neighborhood accounts describing informal escorts for residents and the return of stolen personal property. Reports are concentrated in central Montréal and vary in their description of the subject.",
+        notes: "The file contains no verified biographical information. Similar incidents may involve unrelated people using the same local nickname.",
+        history: [{date:"12 Oct 2026", text:"Regional summary updated following a new fictional community bulletin."},{date:"19 Mar 2022", text:"Two community references linked for review."},{date:"03 Sep 2019", text:"First recorded mention."}]
+      },
+      {
+        id: "IVR-003", alias: "THE LANTERN", type: "Individual", country: "United Kingdom", locality: "London, England", activity: "Investigative reporting", status: "Unconfirmed", firstRecorded: "26 May 2018", lastReviewed: "04 Sep 2026", confidence: "Limited", identity: "Not established", affiliation: "Possible media contacts; unverified", references: ["LON-18-026", "PUB-20-077"],
+        summary: "A designation used in fictional correspondence sent to independent reporters. The messages concern alleged conflicts of interest in local planning decisions, but authorship and the connection between separate submissions remain unclear.",
+        notes: "The register classifies the subject as unconfirmed because the available material is indirect and does not establish that a single vigilante identity exists.",
+        history: [{date:"04 Sep 2026", text:"Status retained as unconfirmed after file review."},{date:"11 Jan 2020", text:"Additional correspondence reference attached."},{date:"26 May 2018", text:"Initial correspondence logged."}]
+      },
+      {
+        id: "IVR-004", alias: "ROUGE SIGNAL", type: "Individual", country: "France", locality: "Lyon, Auvergne-Rhône-Alpes", activity: "Public messaging", status: "Dormant", firstRecorded: "17 Aug 2020", lastReviewed: "16 Jul 2026", confidence: "Moderate", identity: "Not established", affiliation: "No confirmed affiliation", references: ["FR-LY-20-083", "ART-21-014"],
+        summary: "An alias associated with a short series of fictional public-art interventions and statements criticizing private redevelopment projects. No new attributable material appears in the sample archive after the initial period.",
+        notes: "The record is marked dormant rather than closed because the fictional archive has no reliable basis for determining whether the activity ended or simply went unreported.",
+        history: [{date:"16 Jul 2026", text:"No new references found during periodic review; status set to dormant."},{date:"02 Dec 2021", text:"Last known fictional public statement indexed."},{date:"17 Aug 2020", text:"First appearance recorded."}]
+      },
+      {
+        id: "IVR-005", alias: "KITSUNE-9", type: "Individual", country: "Japan", locality: "Osaka, Kansai", activity: "Digital investigations", status: "Reported active", firstRecorded: "09 Apr 2022", lastReviewed: "19 Nov 2026", confidence: "Moderate", identity: "Not established", affiliation: "Online collaborators alleged; unverified", references: ["OSA-22-091", "NET-25-204"],
+        summary: "An online designation credited in fictional posts with compiling information about fraudulent marketplace schemes. The material is circulated through several unrelated forums, and no consistent public identity has been established.",
+        notes: "The file describes a digital persona, not a confirmed individual. Attribution claims found in the fictional setting are treated as unverified and are not reproduced as personal details.",
+        history: [{date:"19 Nov 2026", text:"Digital references reviewed; attribution remains unresolved."},{date:"27 Feb 2025", text:"New forum archive reference added."},{date:"09 Apr 2022", text:"Initial alias recorded."}]
+      },
+      {
+        id: "IVR-006", alias: "SOMBRA", type: "Network", country: "Brazil", locality: "São Paulo, São Paulo", activity: "Community intervention", status: "Reported active", firstRecorded: "22 Jun 2021", lastReviewed: "07 Nov 2026", confidence: "Limited", identity: "Collective; membership unknown", affiliation: "Informal network alleged", references: ["SP-21-118", "CIV-23-067", "IVR-RV-041"],
+        summary: "A collective designation appearing in fictional neighborhood newsletters and local discussion boards. References describe coordinated community assistance and occasional disputes about the group's authority to intervene.",
+        notes: "The name may refer to more than one informal group. No stable membership, leadership structure, or organizational statement is established in the sample record.",
+        history: [{date:"07 Nov 2026", text:"Multiple uses of the designation retained as one provisional network record."},{date:"13 May 2023", text:"Community references cross-indexed."},{date:"22 Jun 2021", text:"First recorded use of the name."}]
+      },
+      {
+        id: "IVR-007", alias: "SOUTHERN CROSS", type: "Network", country: "Australia", locality: "Melbourne, Victoria", activity: "Search support", status: "Dormant", firstRecorded: "11 Mar 2017", lastReviewed: "30 Aug 2026", confidence: "Moderate", identity: "Former membership not documented", affiliation: "Volunteer network alleged", references: ["MEL-17-052", "VIC-19-088"],
+        summary: "A former network name in fictional accounts of volunteer search support and coordination with residents during severe-weather disruptions. The archive contains no recent activity attributed to the same group.",
+        notes: "The available narrative does not establish whether the network formally dissolved, changed its name, or ceased public-facing activity. Dormant is an administrative description only.",
+        history: [{date:"30 Aug 2026", text:"Status reviewed; no later reference identified."},{date:"06 Oct 2019", text:"Last known public-facing reference added."},{date:"11 Mar 2017", text:"Network designation entered."}]
+      },
+      {
+        id: "IVR-008", alias: "DER NACHTFALTER", type: "Individual", country: "Germany", locality: "Hamburg", activity: "Investigative reporting", status: "Unconfirmed", firstRecorded: "05 Feb 2023", lastReviewed: "02 Oct 2026", confidence: "Limited", identity: "Not established", affiliation: "Unnamed publication contacts alleged", references: ["HAM-23-017", "MED-24-093"],
+        summary: "A pseudonym found in fictional tips sent to a regional independent publication. The tips concern procurement irregularities, but the archive cannot determine whether they came from one source or several unrelated contributors.",
+        notes: "No direct appearance or public claim of responsibility is recorded. The file remains unconfirmed pending stronger narrative corroboration.",
+        history: [{date:"02 Oct 2026", text:"Source references rechecked; no change to assessment."},{date:"18 Dec 2024", text:"Publication archive citation added."},{date:"05 Feb 2023", text:"First known submission logged."}]
+      },
+      {
+        id: "IVR-009", alias: "THE MANTIS", type: "Individual", country: "South Africa", locality: "Cape Town, Western Cape", activity: "Community intervention", status: "Reported active", firstRecorded: "28 Oct 2020", lastReviewed: "14 Nov 2026", confidence: "Limited", identity: "Not established", affiliation: "Local group association alleged", references: ["CPT-20-109", "CIV-24-052"],
+        summary: "A designation appearing in fictional accounts of informal neighborhood patrols and disputes over public-space safety. The descriptions differ significantly, and the archive does not treat them as proof of a single person's involvement.",
+        notes: "The record is intentionally limited to broad public-interest context. Conflicting descriptions prevent a reliable assessment of continuity between reports.",
+        history: [{date:"14 Nov 2026", text:"Conflicting accounts retained as separate references."},{date:"09 Apr 2024", text:"Community statement added to the index."},{date:"28 Oct 2020", text:"Initial report logged."}]
+      },
+      {
+        id: "IVR-010", alias: "BLUE MONSOON", type: "Network", country: "India", locality: "Mumbai, Maharashtra", activity: "Digital investigations", status: "Reported active", firstRecorded: "07 Jan 2022", lastReviewed: "09 Nov 2026", confidence: "Moderate", identity: "Collective; membership unknown", affiliation: "Loose online network alleged", references: ["MUM-22-009", "NET-24-181", "NET-26-033"],
+        summary: "A recurring online designation linked in fictional public posts to the documentation of misleading financial advertisements and consumer complaints. The archive describes a loose network rather than a clearly defined organization.",
+        notes: "Use of the same name across platforms does not establish shared control or membership. The record contains no confirmed individual identities.",
+        history: [{date:"09 Nov 2026", text:"Recent sample references reviewed and indexed."},{date:"21 Aug 2024", text:"Second platform reference added."},{date:"07 Jan 2022", text:"Alias first recorded."}]
+      },
+      {
+        id: "IVR-011", alias: "EL CUERVO", type: "Individual", country: "Mexico", locality: "Mexico City", activity: "Evidence disclosure", status: "In custody", firstRecorded: "19 Apr 2016", lastReviewed: "25 Oct 2026", confidence: "Moderate", identity: "Identity not published in this sample", affiliation: "No confirmed affiliation", references: ["MEX-16-041", "CASE-18-112"],
+        summary: "A fictional masked investigator whose public narrative changed after an alleged arrest several years after the alias first appeared. Later accounts disagree about the case's outcome and the subject's current legal status.",
+        notes: "The custody label reflects the fictional storyline recorded in this sample and should not be interpreted as a statement about any real person or proceeding. No personal identifiers are included.",
+        history: [{date:"25 Oct 2026", text:"Narrative status reviewed; custody designation retained for continuity."},{date:"03 Jul 2018", text:"Fictional case reference added."},{date:"19 Apr 2016", text:"Alias entered into the register."}]
+      },
+      {
+        id: "IVR-012", alias: "VESPER", type: "Individual", country: "Italy", locality: "Milan, Lombardy", activity: "Investigative reporting", status: "Reported active", firstRecorded: "12 Mar 2024", lastReviewed: "18 Nov 2026", confidence: "Limited", identity: "Not established", affiliation: "No confirmed affiliation", references: ["MIL-24-036", "PRESS-25-122"],
+        summary: "A relatively recent alias appearing in fictional anonymous submissions about irregularities in the secondary art market. The material has been discussed by a small number of publications but remains difficult to authenticate.",
+        notes: "The archive records the designation because it recurs in separate fictional submissions. No conclusion is drawn about the accuracy of the underlying allegations.",
+        history: [{date:"18 Nov 2026", text:"Latest submissions indexed; evidence confidence remains limited."},{date:"30 Jun 2025", text:"Press archive reference added."},{date:"12 Mar 2024", text:"First submission recorded."}]
+      },
+      {
+        id: "IVR-013", alias: "HANEUL", type: "Individual", country: "South Korea", locality: "Seoul", activity: "Digital investigations", status: "Unconfirmed", firstRecorded: "30 Sep 2020", lastReviewed: "05 Oct 2026", confidence: "Limited", identity: "Not established", affiliation: "No confirmed affiliation", references: ["SEL-20-097", "NET-22-061"],
+        summary: "An online name associated with fictional disclosures about predatory lending practices. The posts have been copied across platforms, making their original source and authorship difficult to establish.",
+        notes: "The register does not attribute the material to a specific individual. Multiple accounts may have reused the alias.",
+        history: [{date:"05 Oct 2026", text:"Attribution reviewed; remains unresolved."},{date:"14 Feb 2022", text:"Archived reposts indexed as secondary references."},{date:"30 Sep 2020", text:"First known use recorded."}]
+      },
+      {
+        id: "IVR-014", alias: "THE DROWNER", type: "Individual", country: "Netherlands", locality: "Rotterdam, South Holland", activity: "Public messaging", status: "Dormant", firstRecorded: "16 Nov 2023", lastReviewed: "27 Sep 2026", confidence: "Limited", identity: "Not established", affiliation: "No confirmed affiliation", references: ["RTM-23-116", "PORT-24-021"],
+        summary: "A nickname used in fictional accounts of anonymous messages concerning disused port property and redevelopment plans. The record contains no confirmed sighting and no verified claim of responsibility.",
+        notes: "The alias may have originated as a media label rather than a self-selected identity. The archive preserves that uncertainty in its classification.",
+        history: [{date:"27 Sep 2026", text:"No new attributable material found; status set to dormant."},{date:"04 Apr 2024", text:"Port redevelopment reference attached."},{date:"16 Nov 2023", text:"First mention indexed."}]
+      },
+      {
+        id: "IVR-015", alias: "NILE WATCH", type: "Network", country: "Egypt", locality: "Cairo", activity: "Community intervention", status: "In custody", firstRecorded: "08 Jul 2015", lastReviewed: "11 Aug 2026", confidence: "Limited", identity: "Collective; membership unknown", affiliation: "Informal neighborhood group alleged", references: ["CAI-15-073", "CIV-17-039"],
+        summary: "A fictional neighborhood collective named in accounts about informal support for small businesses and residents. Later entries in the invented storyline describe arrests involving several unnamed members, but the group's structure was never established.",
+        notes: "The custody status is a plot detail within this fictional record. The register does not imply that any real organization or person is involved.",
+        history: [{date:"11 Aug 2026", text:"Legacy file reviewed; no new sample references added."},{date:"22 Feb 2017", text:"Later storyline reference attached to the file."},{date:"08 Jul 2015", text:"Collective designation first recorded."}]
+      }
+    ];
+
+    // Attach continent, world region and ISO code from the country lookup.
+    records.forEach(r => Object.assign(r, GEO[r.country]));
+
+    // Individual superhuman / superhumanoid files. All subjects and incidents are fictional.
+    const anomalousSubjects = [
+      {
+        id:"IVX-001", designation:"MORROWGLASS", class:"Superhuman", taxonomy:"Human-origin / photonic anomaly", country:"United States", locality:"New Losanti, Ohio River Corridor", status:"Reported active", identity:"Civil identity not established", age:"Likely 30–39", pronouns:"She/her in recorded statements", firstRecorded:"18 Oct 2020", lastReviewed:"02 Dec 2026", confidence:"Moderate", affiliation:"No confirmed organization; occasional contact with local mutual-aid groups", originTitle:"Riverfront incident, autumn 2020",
+        background:"Morrowglass is described in the local archive as a private individual who became publicly known after a series of unusual visual distortions were reported near the New Losanti riverfront. The designation appears to have originated in a neighborhood forum and was later adopted in two statements attributed to the subject. The file contains no verified legal name, family history, or employment history. The subject has asked that acquaintances and possible relatives not be identified in public-facing summaries.",
+        origin:"The earliest consistent account places the first reported manifestation during a prolonged power interruption near the Ohio River. Several witnesses described streetlights and reflective surfaces appearing displaced for a few seconds. A later message attributed to Morrowglass described the event as frightening and involuntary. The register cannot establish whether the first event caused the ability or merely brought an existing condition to public attention.",
+        powerSet:[],
+        abilities:[{name:"Localized light refraction",detail:"Can bend or scatter visible light within a limited area, producing brief distortions in how edges, reflections, and silhouettes appear. The effect is strongest around existing light sources and reflective surfaces."},{name:"Fine visual discrimination",detail:"Reports unusually precise sensitivity to changes in glare, reflection, and contrast. This appears to be a related perceptual trait rather than a separate ability."}],
+        limits:"The effect does not create objects, remove sound, or make the subject literally invisible. It becomes difficult to sustain across large or visually complex spaces, and abrupt changes in lighting can interrupt it. Prolonged use is associated with migraine-like pain, nausea, and temporary light sensitivity. No reliable evidence supports claims that the effect works through opaque barriers.",
+        personality:"Recorded interactions describe a guarded but deliberate person who prefers written communication and avoids public appearances. The subject has corrected inaccurate accounts when those accounts placed bystanders at risk, but has not provided a biography. The file does not treat reserve or anonymity as evidence of hostile intent.",
+        priorities:"In the subject’s attributed words, the principal concern is preventing people from being used as leverage in local disputes. The statement has not been independently authenticated.",
+        publicRecord:"References are concentrated around New Losanti and the Ohio River corridor. No substantiated violent incident is associated with this designation in the sample archive. Current status is reported active because two separate references appeared in 2026; neither establishes the subject’s precise whereabouts.",
+        history:[{date:"02 Dec 2026",text:"Review completed; two recent references retained as separate, partially corroborating accounts."},{date:"09 May 2024",text:"A statement attributed to the subject was added to the public-interest file."},{date:"18 Oct 2020",text:"Initial riverfront incident entered into the register."}], references:["NLR-20-118","OH-RV-24-033","IVX-26-009"]
+      },
+      {
+        id:"IVX-002", designation:"NORTHLINE", class:"Superhuman", taxonomy:"Human-origin / thermosensory anomaly", country:"Canada", locality:"Montréal, Québec", status:"Reported active", identity:"Identity known to one fictional advocacy contact; withheld", age:"Likely 40–49", pronouns:"He/they in public correspondence", firstRecorded:"07 Jan 2019", lastReviewed:"18 Nov 2026", confidence:"Moderate", affiliation:"Independent; occasional work with winter outreach volunteers", originTitle:"Cold-weather response reports",
+        background:"Northline is a Montréal-based individual whose designation appears in winter outreach logs and later interviews with local volunteers. The file depicts a person with a long-standing interest in cold-weather accessibility and public infrastructure. Personal details beyond the subject’s own broad age estimate have been withheld at the subject’s request. No evidence suggests that the designation represents a team.",
+        origin:"The earliest account describes Northline noticing a person in distress during a severe cold spell before nearby observers recognized the danger. Subsequent accounts describe the subject identifying subtle temperature differences through walls, clothing, and environmental surfaces. It remains unclear whether the sensitivity developed gradually or became noticeable after a childhood illness described in one interview.",
+        powerSet:[],
+        abilities:[{name:"Expanded thermal perception",detail:"Can detect small temperature differences over a wider range than baseline human perception, including through some thin materials. Reports describe this as a spatial sense rather than a clear visual image."},{name:"Cold adaptation",detail:"Maintains coordination and clear speech at temperatures that cause substantial discomfort in most people. The trait does not prevent frost injury or eliminate the need for protective clothing."}],
+        limits:"Thermal perception is less reliable in rapidly changing environments, dense crowds, or locations with many competing heat sources. The subject cannot read exact temperatures by intuition and cannot project or manipulate heat. Cold adaptation reduces discomfort but does not make the body immune to exposure.",
+        personality:"Interviews portray Northline as patient, methodical, and reluctant to be treated as a specialist. Volunteers describe a preference for practical assistance over public attention. The subject has publicly objected to media descriptions that imply immunity to cold.",
+        priorities:"The subject has repeatedly emphasized accessible warming spaces, clear public warnings, and the dignity of people seeking help during winter emergencies.",
+        publicRecord:"The record contains community bulletins, two attributed interviews, and several inconsistent witness accounts. No formal affiliation is established. Activity is described as local and civilian in character; current status remains reported active.",
+        history:[{date:"18 Nov 2026",text:"Winter outreach references reviewed; no change to identity assessment."},{date:"03 Feb 2022",text:"First attributed interview indexed."},{date:"07 Jan 2019",text:"Initial cold-weather response report recorded."}], references:["MTL-19-007","QC-22-041","CIV-26-018"]
+      },
+      {
+        id:"IVX-003", designation:"THE WITNESS", class:"Superhuman", taxonomy:"Human-origin / mnemonic anomaly", country:"United Kingdom", locality:"London, England", status:"Unconfirmed", identity:"Not established", age:"Adult; exact age unknown", pronouns:"Not recorded", firstRecorded:"26 May 2018", lastReviewed:"11 Oct 2026", confidence:"Limited", affiliation:"No confirmed affiliation; correspondence with independent archivists alleged", originTitle:"Unverified memory testimony",
+        background:"The Witness is a designation assigned to an individual said to retain unusually detailed autobiographical memories. The record grew from correspondence sent to independent archivists and journalists. It is not known whether all correspondence came from one person, and the subject has never been reliably interviewed in person. The file therefore separates the claimed ability from the unresolved question of identity.",
+        origin:"One letter describes the first recognized manifestation as the ability to recall a childhood event with unusual sensory detail after seeing an old photograph. Later correspondence claims that memories remain accessible with little ordinary fading. There is no medical or independent assessment in the fictional archive, and the origin account is treated as self-report rather than established fact.",
+        powerSet:[],
+        abilities:[{name:"High-fidelity autobiographical recall",detail:"The subject claims to retrieve personal memories with unusually stable visual, auditory, and contextual detail. Some accounts describe the recall as involuntary when prompted by familiar places or sounds."},{name:"Temporal ordering",detail:"The subject reportedly distinguishes the approximate sequence of remembered events more consistently than ordinary witnesses, although precise dates remain uncertain."}],
+        limits:"The ability concerns the subject’s own memories; it is not mind reading, universal recall, or a guarantee that remembered interpretations are accurate. Stress, expectation, and repeated retelling may still affect meaning. The archive has no validated test results and cannot distinguish an anomalous trait from an unusually strong memory combined with careful recordkeeping.",
+        personality:"The correspondence is formal, cautious, and focused on the preservation of records. Because the writer’s identity is unconfirmed, personality observations are limited to the tone and content of the letters and should not be generalized beyond them.",
+        priorities:"The writer’s stated aim is to preserve records that might otherwise be lost, while avoiding public disclosure of private individuals’ identities.",
+        publicRecord:"No public appearance is authenticated. The designation remains unconfirmed and may refer to more than one correspondent. The file is retained as a low-confidence anomaly report rather than a confirmed individual profile.",
+        history:[{date:"11 Oct 2026",text:"Identity and continuity review completed; unconfirmed status retained."},{date:"11 Jan 2020",text:"Second correspondence cluster linked provisionally."},{date:"26 May 2018",text:"First letter indexed under the designation."}], references:["LON-18-026","PUB-20-077","ARC-26-014"]
+      },
+      {
+        id:"IVX-004", designation:"CALDERA", class:"Superhuman", taxonomy:"Human-origin / thermal-transfer anomaly", country:"France", locality:"Marseille, Provence-Alpes-Côte d’Azur", status:"Dormant", identity:"Identity partially self-disclosed; not independently verified", age:"Likely 25–34", pronouns:"They/them in public statement", firstRecorded:"17 Aug 2020", lastReviewed:"06 Sep 2026", confidence:"Moderate", affiliation:"Formerly associated with an arts cooperative; current ties unknown", originTitle:"Workshop heat incident",
+        background:"Caldera is an individual known through a short series of interviews and community arts notices in Marseille. The subject has described working in a shared fabrication space and has spoken about the difficulty of explaining an unusual heat-related condition without inviting exaggerated claims. The file includes the subject’s account but does not publish a civil name or workplace address.",
+        origin:"The subject attributes the first obvious manifestation to a workshop accident in which a metal surface remained unexpectedly cool after prolonged contact. Later demonstrations, described in interviews rather than independently measured reports, suggest an ability to draw heat from small objects through direct contact. The archive cannot determine whether the condition was congenital or acquired.",
+        powerSet:[],
+        abilities:[{name:"Contact-based thermal transfer",detail:"Can draw a limited amount of heat from an object or surface through direct contact, leaving the contacted area cooler and the subject’s hands warmer."},{name:"Elevated heat tolerance",detail:"Shows greater-than-average tolerance for brief contact with warm materials, though the subject remains vulnerable to burns and heat illness."}],
+        limits:"The effect requires direct contact, works only over a modest area, and does not create cold or fire. The subject cannot freeze liquids on command or transfer heat over distance. Repeated use is associated with fatigue, dehydration, and temporary numbness in the hands. No claim of immunity to extreme heat is supported.",
+        personality:"The subject’s interviews suggest a thoughtful, occasionally dry sense of humor and a strong preference for informed consent before demonstrations. Caldera has criticized online clips that omit the preparation and recovery periods surrounding an ability demonstration.",
+        priorities:"The subject has expressed interest in safer public demonstrations, accurate science communication, and keeping anomalous individuals from being reduced to spectacle.",
+        publicRecord:"No attributable activity has been indexed since 2023. The status is dormant, not closed; the archive cannot determine whether the subject has withdrawn from public life or simply stopped giving interviews.",
+        history:[{date:"06 Sep 2026",text:"No recent attributable material located; dormant status retained."},{date:"02 Dec 2021",text:"Recorded interview and cooperative notice cross-referenced."},{date:"17 Aug 2020",text:"First workshop account entered."}], references:["MRS-20-083","ART-21-014","FR-SUD-23-006"]
+      },
+      {
+        id:"IVX-005", designation:"ECHO NINE", class:"Superhuman", taxonomy:"Human-origin / acoustic-spatial anomaly", country:"Japan", locality:"Osaka, Kansai", status:"Reported active", identity:"Not established", age:"Likely 20–29", pronouns:"Not recorded", firstRecorded:"09 Apr 2022", lastReviewed:"24 Nov 2026", confidence:"Moderate", affiliation:"Independent; online accessibility community contacts alleged", originTitle:"Transit-station reports",
+        background:"Echo Nine is an Osaka-based designation connected to accounts of an individual who navigates unfamiliar indoor spaces with unusual precision. Several accounts describe the subject as a private person who has contributed to accessibility discussions. No confirmed legal identity, employer, or formal group membership is recorded.",
+        origin:"The first account came from a transit-station incident in which the subject reportedly described the layout of a darkened service corridor after hearing a small number of reflected sounds. A later attributed post described the ability as an extension of hearing that became more noticeable during adolescence. Both accounts remain unverified beyond their sources.",
+        powerSet:[],
+        abilities:[{name:"Active acoustic mapping",detail:"Can interpret echoes and subtle sound reflections to form a rough spatial impression of nearby rooms and obstacles, particularly in enclosed and relatively quiet environments."},{name:"Fine auditory separation",detail:"Can distinguish overlapping sound patterns more readily than most people, including faint changes in reverberation."}],
+        limits:"The ability is not equivalent to vision and does not reveal color, writing, or hidden details without an audible signal. Soft furnishings and open outdoor areas reduce its usefulness. Sudden loud noise can overwhelm perception and cause disorientation. The subject remains dependent on ordinary senses for many tasks.",
+        personality:"Accounts describe a reserved person who prefers small groups and clear advance notice before entering unfamiliar environments. The archive notes that this may reflect sensory fatigue rather than an aversion to social contact.",
+        priorities:"Public posts attributed to Echo Nine focus on accessible station design, consistent audio cues, and reducing unnecessary noise in shared spaces.",
+        publicRecord:"Several accessibility posts appear to share a consistent writing style, but authorship has not been established. The file is reported active on the strength of recent public discussion, not because the subject’s location is known.",
+        history:[{date:"24 Nov 2026",text:"Recent accessibility references reviewed; identity remains unestablished."},{date:"27 Feb 2025",text:"A second forum archive linked to the designation."},{date:"09 Apr 2022",text:"Initial station account recorded."}], references:["OSA-22-091","KNS-25-204","ACC-26-031"]
+      },
+      {
+        id:"IVX-006", designation:"LATTICE", class:"Superhuman", taxonomy:"Human-origin / vibrational perception anomaly", country:"Brazil", locality:"São Paulo, São Paulo", status:"Reported active", identity:"Identity not public; self-identification unverified", age:"Likely 35–44", pronouns:"She/her in attributed interview", firstRecorded:"22 Jun 2021", lastReviewed:"20 Nov 2026", confidence:"Moderate", affiliation:"No confirmed organization; neighborhood heritage contacts", originTitle:"Structural vibration reports",
+        background:"Lattice is an individual whose name appears in São Paulo community reporting about old buildings and infrastructure. The subject is described as someone with a long-standing interest in architecture and neighborhood history. The archive does not confirm professional credentials and does not infer that the subject is qualified to assess building safety.",
+        origin:"The subject reportedly noticed subtle vibrations and changes in resonance in a historic building before a routine maintenance inspection. Later accounts describe an ability to perceive patterns of mechanical strain through touch or contact with a surface. The first event is a narrative origin point, not evidence that the subject predicted a structural failure.",
+        powerSet:[],
+        abilities:[{name:"Vibrational pattern perception",detail:"Can perceive certain patterns of vibration through solid surfaces and distinguish some changes in resonance that are difficult for baseline human senses to detect."},{name:"Mechanical sensitivity",detail:"Reports a strong sense of rhythm and regularity in running machinery, footsteps, and moving structures."}],
+        limits:"The ability does not provide x-ray vision, reveal the inside of walls, or determine whether a building is safe. It is less reliable amid heavy traffic, machinery, or multiple overlapping vibrations. The subject’s interpretations may be mistaken and are not a substitute for qualified engineering inspection.",
+        personality:"The available interviews portray Lattice as meticulous and community-minded, with a tendency to document observations before making claims. The subject has reportedly declined requests to provide informal safety certifications.",
+        priorities:"The subject’s stated priorities include preservation of local architecture, transparent maintenance records, and ensuring that residents can report building concerns without being dismissed.",
+        publicRecord:"The designation appears in community bulletins, one radio interview, and a local heritage forum. Current activity is reported active, though the scope of the subject’s work remains informal and unverified.",
+        history:[{date:"20 Nov 2026",text:"Heritage forum material reviewed; no professional qualification claim added."},{date:"15 Apr 2023",text:"Attributed radio interview indexed."},{date:"22 Jun 2021",text:"First vibration-related account recorded."}], references:["SAO-21-118","HER-23-067","BR-26-022"]
+      },
+      {
+        id:"IVX-007", designation:"SABLE", class:"Superhuman", taxonomy:"Human-origin / regenerative physiology", country:"South Africa", locality:"Cape Town, Western Cape", status:"Reported active", identity:"Not established", age:"Likely 30–39", pronouns:"Not recorded", firstRecorded:"28 Oct 2020", lastReviewed:"29 Nov 2026", confidence:"Limited", affiliation:"No confirmed affiliation; community health advocates mentioned", originTitle:"Recovery anomaly reports",
+        background:"Sable is a designation attached to a person described in several Cape Town accounts as recovering from minor injuries unusually quickly. The archive emphasizes that the subject is not invulnerable and that the available descriptions are inconsistent. There is no verified medical history or public demonstration in the sample record.",
+        origin:"The earliest account describes a recovery from a laceration that appeared faster than expected to bystanders. Later material attributes the trait to an unusual regenerative process. No medical file, controlled study, or independent clinical confirmation is present. The archive therefore records the claim without presenting it as established physiology.",
+        powerSet:[],
+        abilities:[{name:"Accelerated tissue repair",detail:"Reports suggest that some superficial injuries resolve faster than expected, with reduced scarring in a small number of accounts."},{name:"High recovery consistency",detail:"The subject is described as returning to ordinary activity after minor injuries with less downtime than expected, although the evidence is anecdotal."}],
+        limits:"The trait does not prevent injury, infection, pain, blood loss, or permanent damage. Reports do not support regeneration of lost tissue or recovery from life-threatening trauma. Recovery appears to require substantial rest and nutrition; overexertion is associated with pronounced fatigue. No claim of immortality is supported.",
+        personality:"Sable is described by acquaintances as private and cautious about medical speculation. The subject has reportedly discouraged others from imitating recovery routines or delaying ordinary medical care based on the stories.",
+        priorities:"The few attributed statements emphasize privacy, access to ordinary healthcare, and an end to sensational claims about the subject’s body.",
+        publicRecord:"The record relies mostly on second-hand accounts and a small number of community references. Reported active is provisional; the confidence level remains limited because the underlying medical claims have not been independently assessed.",
+        history:[{date:"29 Nov 2026",text:"Anecdotal reports reviewed; confidence remains limited."},{date:"09 Apr 2024",text:"Community health statement cross-referenced."},{date:"28 Oct 2020",text:"First recovery account entered."}], references:["CPT-20-109","CIV-24-052","ZA-26-019"]
+      },
+      {
+        id:"IVX-008", designation:"BLUE HOUR", class:"Superhuman", taxonomy:"Human-origin / electromagnetic perception", country:"Australia", locality:"Melbourne, Victoria", status:"Unconfirmed", identity:"Not established", age:"Adult; exact age unknown", pronouns:"They/them in a public post attributed to the subject", firstRecorded:"11 Mar 2017", lastReviewed:"07 Oct 2026", confidence:"Limited", affiliation:"No confirmed affiliation", originTitle:"Electrical disturbance accounts",
+        background:"Blue Hour is a Melbourne designation associated with a person said to notice electrical activity in ordinary environments. Early accounts place the subject near public transit and community venues, but reports are too inconsistent to establish one continuous individual. The file is intentionally cautious about claims that the subject can detect specific devices or data.",
+        origin:"A short public post attributed to Blue Hour describes noticing a recurring sensation near a faulty light fitting before it was repaired. Later accounts expanded the story into claims of detecting electrical systems at a distance. The archive does not regard those broader claims as verified.",
+        powerSet:[],
+        abilities:[{name:"Electromagnetic field sensitivity",detail:"The subject may perceive some changes in nearby electromagnetic fields as pressure, sound-like impressions, or discomfort. The precise sensory mechanism is unknown."},{name:"Pattern recognition",detail:"Reports describe the subject identifying recurring environmental patterns associated with electrical equipment, though ordinary observation may explain some examples."}],
+        limits:"The subject cannot read digital information, intercept communications, identify a person through a device, or control electrical systems. Shielding, distance, and overlapping sources appear to reduce reported sensitivity. Strong exposures are associated in the accounts with headaches and fatigue. The existence and scope of the ability remain unconfirmed.",
+        personality:"Little direct biographical information is available. The attributed post is measured and skeptical of exaggerated retellings. No reliable basis exists for a broader personality assessment.",
+        priorities:"The attributed public post asks for faulty public lighting and electrical infrastructure to be repaired promptly, without making the subject the center of the story.",
+        publicRecord:"The designation has appeared sporadically since 2017. The long gaps and inconsistent descriptions make continuity uncertain; the file is classified unconfirmed and should not be treated as a verified person record.",
+        history:[{date:"07 Oct 2026",text:"Continuity review found insufficient evidence to upgrade confidence."},{date:"06 Oct 2019",text:"Two unrelated electrical-disturbance references compared."},{date:"11 Mar 2017",text:"First post attributed to the designation."}], references:["MEL-17-052","VIC-19-088","AU-26-008"]
+      },
+      {
+        id:"IVX-009", designation:"UNDERTOW", class:"Superhumanoid", taxonomy:"Aquatic-adapted humanoid phenotype", country:"Netherlands", locality:"Rotterdam, South Holland", status:"Reported active", identity:"Uses the designation Undertow; civil identity not applicable / not recorded", age:"Adult; exact age indeterminate", pronouns:"They/them in direct statements", firstRecorded:"16 Nov 2023", lastReviewed:"26 Nov 2026", confidence:"Moderate", affiliation:"Independent; maintains contact with a small coastal accessibility group", originTitle:"Port-side first-contact record",
+        background:"Undertow is a sentient humanlike person with a documented set of aquatic-adapted traits. The subject communicates in Dutch and English, maintains independent housing, and has participated in public discussions about access to waterfront spaces. The archive does not classify the subject as an animal or presume that aquatic physiology determines identity or temperament.",
+        origin:"The first consistent public record follows an encounter near Rotterdam’s port district. The subject later provided a first-person account describing a family community that had remained outside ordinary public records for generations. The historical details have not been independently verified, but repeated direct contact establishes a more substantial individual record than the initial sighting reports suggested.",
+        powerSet:[],
+        abilities:[{name:"Aquatic respiration",detail:"Anatomical structures allow the subject to extract oxygen from water for limited periods, alongside ordinary air breathing."},{name:"Pressure and low-temperature tolerance",detail:"The subject tolerates some aquatic pressure and cold-water conditions beyond baseline human comfort, and has greater underwater orientation than most people."},{name:"Low-light perception",detail:"Vision remains functional in dim underwater conditions, though detail and color discrimination are reduced."}],
+        limits:"The subject is not adapted to every depth or water condition and remains vulnerable to contaminants, rapid pressure changes, and prolonged dehydration. On land, extended dry conditions cause discomfort and skin irritation. The subject has no demonstrated control over water, currents, or marine animals.",
+        personality:"Direct interactions describe a reflective and observant person who values precise language and dislikes being treated as a research specimen. The subject is comfortable with public discussion when consent and context are respected, but avoids unannounced photography.",
+        priorities:"Undertow has spoken about safer public waterfront access, pollution monitoring, and recognition of non-baseline persons as individual members of civic life.",
+        publicRecord:"The file includes two direct interviews, community meeting notes, and a small number of public statements. Current status is reported active. The subject’s personal history remains partly self-reported and is clearly distinguished from independently observed traits.",
+        history:[{date:"26 Nov 2026",text:"Direct interview summary added with consent; personal-history claims remain attributed."},{date:"04 Apr 2024",text:"First recorded public statement indexed."},{date:"16 Nov 2023",text:"Initial port-side encounter entered."}], references:["RTM-23-116","PORT-24-021","NL-26-014"]
+      },
+      {
+        id:"IVX-010", designation:"MICA", class:"Superhumanoid", taxonomy:"Mineralized dermal phenotype", country:"Egypt", locality:"Alexandria, Alexandria Governorate", status:"Unconfirmed", identity:"Uses the designation Mica; other identity details withheld", age:"Adult; exact age unknown", pronouns:"Not recorded", firstRecorded:"08 Jul 2015", lastReviewed:"19 Sep 2026", confidence:"Limited", affiliation:"No confirmed organization; possible contact with a local cultural association", originTitle:"Dermal phenotype reports",
+        background:"Mica is a humanlike individual described in a small number of Alexandria accounts as having unusual reflective plates within the outer skin. The archive has only one attributed written statement and does not claim access to clinical evidence. The subject’s appearance has been described inconsistently, and the file avoids reproducing identifying visual details that could invite unwanted attention.",
+        origin:"The first report emerged from a community arts event where photographs appeared to show a reflective texture along the subject’s forearm. The attributed statement described the feature as natural and non-removable. No credible origin story has been supplied, and the subject has not publicly described a cause.",
+        powerSet:[],
+        abilities:[{name:"Mineralized outer dermis",detail:"Some areas of the skin are described as containing unusually dense, reflective keratin-mineral structures that provide additional resistance to abrasion."},{name:"Localized vibration awareness",detail:"The subject reportedly notices impacts and pressure changes across the affected skin more distinctly than through ordinary touch."}],
+        limits:"The outer layer is not metal armor and does not make the subject immune to injury. It can crack, become painful, and require extended recovery after damage. The reflective quality varies with lighting and does not produce or absorb energy. The register has no verified evidence of unusual strength or endurance.",
+        personality:"The few attributed statements are concise and emphasize the right to appear in public without being photographed or questioned. There is insufficient material for a broader assessment of the subject’s personality.",
+        priorities:"The subject’s attributed statement asks local organizers to treat the condition as a personal characteristic rather than a performance or public attraction.",
+        publicRecord:"The file is unconfirmed because most references may derive from the same event. The designation is retained for cross-reference only; no further public contact is documented in the current sample archive.",
+        history:[{date:"19 Sep 2026",text:"Duplicate event references merged; confidence remains limited."},{date:"22 Feb 2017",text:"Attributed statement indexed."},{date:"08 Jul 2015",text:"First event photograph reference recorded."}], references:["ALX-15-073","CULT-17-039","EG-26-004"]
+      },
+      {
+        id:"IVX-011", designation:"GLASSWING", class:"Superhumanoid", taxonomy:"Membranous-limbed humanoid phenotype", country:"Mexico", locality:"Mexico City, Mexico City", status:"Reported active", identity:"Uses the designation Glasswing; civil identity not recorded", age:"Likely 20–35", pronouns:"She/they in public statements", firstRecorded:"03 May 2021", lastReviewed:"15 Nov 2026", confidence:"Moderate", affiliation:"Independent; occasional participation in an urban ecology collective", originTitle:"First documented public appearance",
+        background:"Glasswing is a humanlike individual with a thin, translucent membrane extending along the forearms and sides of the torso. The subject has given two interviews about adapting clothing, transport, and public spaces to an unfamiliar body type. The designation is self-selected according to those interviews; it is not a label assigned by an outside group.",
+        origin:"The subject’s own account describes the membranes as present from childhood and becoming more pronounced during adolescence. A family history is not included in the public file. The archive has no basis to determine whether the phenotype is inherited, developmental, or otherwise acquired.",
+        powerSet:[],
+        abilities:[{name:"Membranous surface regulation",detail:"The membrane can alter tension and surface angle in small ways, assisting balance and slowing a short fall. It does not support powered flight."},{name:"Air-current sensitivity",detail:"The subject detects subtle air movement along the membrane, which can assist with orientation in crowded or changing indoor spaces."}],
+        limits:"The membranes are vulnerable to tearing, abrasion, and some environmental irritants. They do not permit sustained flight or safe descent from great heights. Cold and dry conditions can cause stiffness, while heavy rain makes the membrane uncomfortable and more difficult to manage. Recovery from damage is slow and requires ordinary wound care.",
+        personality:"Interviews portray Glasswing as articulate and lightly humorous, but firm about consent and physical boundaries. The subject is interested in urban design and has described practical challenges such as door widths, crowded transit, and the lack of suitable protective clothing.",
+        priorities:"The subject’s stated priorities center on accessible public design, respectful representation, and the right to decide when biological differences become public information.",
+        publicRecord:"The designation has appeared in public interviews and an urban ecology event program. The subject is reported active in advocacy and community work; no vigilante affiliation is recorded.",
+        history:[{date:"15 Nov 2026",text:"Second public interview and event program indexed."},{date:"18 Aug 2023",text:"First attributed interview cross-referenced."},{date:"03 May 2021",text:"Initial public appearance recorded."}], references:["MEX-21-044","URB-23-018","MX-26-011"]
+      },
+      {
+        id:"IVX-012", designation:"BRACKEN", class:"Superhumanoid", taxonomy:"Photosymbiotic humanoid phenotype", country:"India", locality:"Mumbai, Maharashtra", status:"Dormant", identity:"Uses the designation Bracken; civil identity withheld", age:"Likely 25–40", pronouns:"They/them in attributed correspondence", firstRecorded:"14 Feb 2021", lastReviewed:"30 Oct 2026", confidence:"Moderate", affiliation:"Formerly associated with a coastal restoration collective", originTitle:"Coastal restoration correspondence",
+        background:"Bracken is a humanlike individual whose skin is described as containing a photosensitive symbiotic layer. The subject became known through correspondence with a coastal restoration collective and a short interview about adapting daily life to unusual light requirements. The file does not suggest that the subject is plant-derived or less than fully sentient.",
+        origin:"In the subject’s attributed account, the condition became noticeable during adolescence through unusual changes in skin color and energy levels after long periods outdoors. A later specialist in the fictional setting proposed a symbiotic explanation, but the underlying examination is not part of the public archive. The phrase “photosymbiotic” remains a working taxonomy, not a confirmed diagnosis.",
+        powerSet:[],
+        abilities:[{name:"Photosymbiotic metabolism",detail:"A layer of symbiotic organisms in the outer skin appears to contribute a small amount of usable energy under suitable light conditions. Ordinary food and water remain necessary."},{name:"Light-cycle sensitivity",detail:"The subject’s energy and alertness vary with light exposure and seasonal conditions more noticeably than baseline human patterns."}],
+        limits:"Light exposure cannot replace meals, hydration, sleep, or medical care. Strong ultraviolet exposure causes irritation, and prolonged darkness is associated with fatigue rather than loss of consciousness. The subject cannot grow plants, control vegetation, or photosynthesize enough energy to sustain the body independently.",
+        personality:"Correspondence describes Bracken as patient, environmentally engaged, and uncomfortable with comparisons to folklore. The subject prefers written contact and has not given permission for medical or family details to be circulated.",
+        priorities:"The subject’s stated interests include coastal restoration, accessible green spaces, and more nuanced public language around non-baseline biology.",
+        publicRecord:"No new attributed material has appeared since 2024. Dormant refers to the public record, not the subject’s existence or wellbeing. The archive has no current location information beyond the last known broad jurisdiction.",
+        history:[{date:"30 Oct 2026",text:"No new attributable material located; dormant status retained."},{date:"14 Jun 2024",text:"Final known correspondence indexed."},{date:"14 Feb 2021",text:"First restoration-group reference recorded."}], references:["MUM-21-044","COAST-24-018","IN-26-007"]
+      },
+      {
+        id:"IVX-013", designation:"HUSHFORM", class:"Superhumanoid", taxonomy:"Resonant vocal-tract phenotype", country:"South Korea", locality:"Busan, South Korea", status:"Reported active", identity:"Uses the designation Hushform; civil identity not recorded", age:"Adult; estimated 30–45", pronouns:"They/them in written profile", firstRecorded:"12 Dec 2019", lastReviewed:"21 Nov 2026", confidence:"Moderate", affiliation:"Independent; member of a fictional language-access working group", originTitle:"Public language-access consultation",
+        background:"Hushform is a humanlike individual whose vocal anatomy supports a wider range of resonant tones than baseline human speech. The subject has taken part in language-access consultations and has described learning to communicate across different acoustic environments. The file treats the subject as an individual with a distinctive communication profile, not as a collective or a presumed spokesperson for all superhumanoids.",
+        origin:"The subject’s own account describes the vocal difference as present from early childhood. Family and developmental details are not part of the public file. A later community project documented a set of speech adaptations, but the archive does not possess clinical measurements or a complete linguistic study.",
+        powerSet:[],
+        abilities:[{name:"Expanded vocal resonance",detail:"Can produce several low- and high-frequency resonances simultaneously, allowing speech to remain intelligible in some noisy environments and enabling distinctive vocal timbres."},{name:"Resonance discrimination",detail:"Can recognize small changes in room acoustics and vocal tone with unusual precision. This is a perceptual skill, not an ability to compel or control listeners."}],
+        limits:"The subject cannot shatter objects by voice, hypnotize listeners, or communicate without limits across any distance. Maintaining complex resonance is tiring and can cause throat discomfort. Very loud environments remain difficult, and written communication is preferred for precise or sensitive matters.",
+        personality:"The subject is described as considerate, exacting about translation, and willing to explain communication preferences when asked respectfully. The record avoids treating a distinctive voice as a personality trait or making assumptions about the subject’s social experience.",
+        priorities:"Hushform has identified accessible interpretation, communication choice, and the right not to be recorded without consent as recurring priorities.",
+        publicRecord:"The designation appears in public consultation notes and a recorded language-access panel. The subject is reported active in community work. No vigilante conduct or criminal allegation is connected to the file.",
+        history:[{date:"21 Nov 2026",text:"Language-access panel reference added; status remains reported active."},{date:"07 Apr 2023",text:"Community consultation notes indexed."},{date:"12 Dec 2019",text:"First public consultation reference recorded."}], references:["BUS-19-012","KOR-23-041","KR-26-016"]
+      }
+    ];
+    anomalousSubjects.forEach(subject => Object.assign(subject, GEO[subject.country]));
+
+
+    /* ---------- helpers ---------- */
+    const $ = id => document.getElementById(id);
+    const el = (tag, cls, text) => {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text !== undefined && text !== null) n.textContent = text;
+      return n;
+    };
+    const plural = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`;
+    const uniq = list => [...new Set(list)];
+    const byText = (a, b) => a.localeCompare(b);
+    const parseDate = s => { const p = s.split(" "); return new Date(Number(p[2]), MONTHS.indexOf(p[1]), Number(p[0])); };
+    const fmtDate = d => `${String(d.getDate()).padStart(2, "0")} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+
+    const continentsPresent = CONTINENTS.filter(c => records.some(r => r.continent === c));
+    const regionContinent = {};
+    records.forEach(r => { regionContinent[r.region] = r.continent; });
+
+    // Each mode lists the geography levels records are grouped by, outermost first.
+    const MODES = {
+      continent: ["continent", "region", "country"],
+      region: ["region", "country"],
+      country: ["country"],
+      status: ["status"]
+    };
+    const state = { q: "", continent: "", region: "", country: "", status: "", type: "", mode: "continent" };
+    const collapsed = new Set();
+
+    const searchInput = $("searchInput"), heroQuery = $("heroQuery");
+    const regionSel = $("regionFilter"), countrySel = $("countryFilter");
+    const statusSel = $("statusFilter"), typeSel = $("typeFilter");
+    const resetBtn = $("clearFilters"), resultsHost = $("results"), toggleAllBtn = $("toggleAll");
+    const modal = $("recordModal");
+    let lastFocusedElement = null;
+
+    /* ---------- summary numbers ---------- */
+    const countryTotal = uniq(records.map(r => r.country)).length;
+    $("totalCount").textContent = records.length;
+    $("countryCount").textContent = countryTotal;
+    $("continentNote").textContent = `Across ${plural(continentsPresent.length, "continent")}`;
+    $("activeCount").textContent = records.filter(r => r.status === "Reported active").length;
+    $("networkCount").textContent = records.filter(r => r.type === "Network").length;
+    $("updatedMeta").textContent = fmtDate(records.map(r => parseDate(r.lastReviewed)).sort((a, b) => b - a)[0]);
+
+    /* ---------- coverage overview (static) ---------- */
+    function buildCoverage() {
+      const legend = $("legend");
+      STATUSES.forEach(s => {
+        const item = el("span");
+        item.append(el("i", "sw st-" + STATUS_CLASS[s]), document.createTextNode(s));
+        legend.append(item);
+      });
+
+      const max = Math.max(...continentsPresent.map(c => records.filter(r => r.continent === c).length));
+      const list = $("coverageList");
+      continentsPresent.forEach(c => {
+        const rs = records.filter(r => r.continent === c);
+        const row = el("button", "cov-row");
+        row.type = "button";
+        row.dataset.continent = c;
+        row.setAttribute("aria-label", `Open ${c} in the directory: ${plural(rs.length, "record")}`);
+
+        const name = el("span", "cov-name", c);
+        name.append(el("small", null, `${plural(uniq(rs.map(r => r.country)).length, "country", "countries")}, ${plural(uniq(rs.map(r => r.region)).length, "region")}`));
+
+        const track = el("span", "cov-track");
+        const bar = el("span", "cov-bar");
+        bar.style.width = (rs.length / max * 100) + "%";
+        STATUSES.forEach(s => {
+          const n = rs.filter(r => r.status === s).length;
+          if (!n) return;
+          const seg = el("i", "sw st-" + STATUS_CLASS[s]);
+          seg.style.flexGrow = n;
+          seg.title = `${s}: ${n}`;
+          bar.append(seg);
+        });
+        track.append(bar);
+        row.append(name, track, el("span", "cov-count", String(rs.length)));
+        list.append(row);
+      });
+
+      const host = $("regionList");
+      continentsPresent.forEach(c => {
+        const group = el("div", "reg-group");
+        group.append(el("div", "reg-title", c));
+        const chips = el("div", "reg-chips");
+        uniq(records.filter(r => r.continent === c).map(r => r.region)).sort(byText).forEach(rg => {
+          const b = el("button", "reg-chip");
+          b.type = "button";
+          b.dataset.continent = c;
+          b.dataset.region = rg;
+          b.append(document.createTextNode(rg), el("b", null, String(records.filter(r => r.region === rg).length)));
+          chips.append(b);
+        });
+        group.append(chips);
+        host.append(group);
+      });
+    }
+
+    /* ---------- filtering ---------- */
+    function matches(r, skip = {}) {
+      const q = state.q.trim().toLocaleLowerCase();
+      if (q) {
+        const hay = [r.id, r.alias, r.type, r.continent, r.region, r.country, r.iso, r.locality, r.activity, r.status, r.identity, r.affiliation].join(" ").toLocaleLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      if (!skip.geo) {
+        if (state.continent && r.continent !== state.continent) return false;
+        if (state.region && r.region !== state.region) return false;
+        if (state.country && r.country !== state.country) return false;
+      }
+      if (state.status && r.status !== state.status) return false;
+      if (state.type && r.type !== state.type) return false;
+      return true;
+    }
+
+    // Keep continent, region and country consistent with each other.
+    function syncState() {
+      if (state.region && state.continent && regionContinent[state.region] !== state.continent) state.region = "";
+      if (state.country) {
+        const g = GEO[state.country];
+        if (!g || (state.continent && g.continent !== state.continent) || (state.region && g.region !== state.region)) state.country = "";
+      }
+    }
+
+    function fillSelect(sel, placeholder, groups, value) {
+      sel.replaceChildren(new Option(placeholder, ""));
+      groups.forEach(g => {
+        let parent = sel;
+        if (g.label) { parent = document.createElement("optgroup"); parent.label = g.label; }
+        g.items.forEach(text => parent.append(new Option(text, text)));
+        if (g.label) sel.append(parent);
+      });
+      sel.value = value;
+    }
+
+    function renderFilters() {
+      const conts = state.continent ? [state.continent] : continentsPresent;
+      fillSelect(regionSel, "All regions", conts.map(c => ({
+        label: state.continent ? null : c,
+        items: uniq(records.filter(r => r.continent === c).map(r => r.region)).sort(byText)
+      })), state.region);
+
+      let countryGroups;
+      if (state.continent || state.region) {
+        const scope = records.filter(r => (!state.continent || r.continent === state.continent) && (!state.region || r.region === state.region));
+        countryGroups = [{ label: null, items: uniq(scope.map(r => r.country)).sort(byText) }];
+      } else {
+        countryGroups = continentsPresent.map(c => ({ label: c, items: uniq(records.filter(r => r.continent === c).map(r => r.country)).sort(byText) }));
+      }
+      fillSelect(countrySel, "All countries", countryGroups, state.country);
+      statusSel.value = state.status;
+      typeSel.value = state.type;
+    }
+
+    /* ---------- continent tabs ---------- */
+    function buildTabs() {
+      const host = $("continentTabs");
+      [{ value: "", label: "All continents" }, ...continentsPresent.map(c => ({ value: c, label: c }))].forEach(t => {
+        const b = el("button", "tab");
+        b.type = "button";
+        b.dataset.continent = t.value;
+        b.append(document.createTextNode(t.label), el("span", null, "0"));
+        host.append(b);
+      });
+    }
+    function updateTabs() {
+      const base = records.filter(r => matches(r, { geo: true }));
+      $("continentTabs").querySelectorAll(".tab").forEach(b => {
+        const v = b.dataset.continent;
+        const n = v ? base.filter(r => r.continent === v).length : base.length;
+        b.lastChild.textContent = n;
+        b.setAttribute("aria-pressed", String(state.continent === v));
+        b.classList.toggle("is-empty", n === 0);
+      });
+    }
+
+    /* ---------- grouping ---------- */
+    function keyFor(kind, r) { return r[kind]; }
+    function sortKeys(kind, keys) {
+      const cmp = {
+        continent: (a, b) => CONTINENTS.indexOf(a) - CONTINENTS.indexOf(b),
+        region: (a, b) => CONTINENTS.indexOf(regionContinent[a]) - CONTINENTS.indexOf(regionContinent[b]) || byText(a, b),
+        status: (a, b) => STATUSES.indexOf(a) - STATUSES.indexOf(b),
+        country: byText
+      }[kind];
+      return keys.sort(cmp);
+    }
+    function buildGroups(list, levels, path = []) {
+      if (!levels.length) return null;
+      const [kind, ...rest] = levels;
+      const map = new Map();
+      list.forEach(r => {
+        const k = keyFor(kind, r);
+        if (!map.has(k)) map.set(k, []);
+        map.get(k).push(r);
+      });
+      return sortKeys(kind, [...map.keys()]).map(k => ({
+        kind, key: k, records: map.get(k), path: [...path, k],
+        children: rest.length ? buildGroups(map.get(k), rest, [...path, k]) : null
+      }));
+    }
+    function metaFor(g) {
+      const list = [];
+      if (g.kind === "continent") list.push(plural(uniq(g.records.map(r => r.region)).length, "region"));
+      if (g.kind !== "country") list.push(plural(uniq(g.records.map(r => r.country)).length, "country", "countries"));
+      list.push(plural(g.records.length, "record"));
+      return list;
+    }
+
+    /* ---------- rendering the results ---------- */
+    function statusChip(s) {
+      const c = el("span", "chip st-" + STATUS_CLASS[s]);
+      c.append(el("i"), document.createTextNode(s));
+      return c;
+    }
+
+    function recRow(r, showCountry) {
+      const li = el("li", "rec");
+      li.dataset.record = r.id;
+
+      const ref = el("div", "c c-ref file-id", r.id);
+
+      const name = el("div", "c c-name");
+      const btn = el("button", "alias-btn", r.alias);
+      btn.type = "button";
+      btn.setAttribute("aria-label", `View record ${r.id}: ${r.alias}`);
+      name.append(btn, el("div", "sub", r.activity));
+
+      const loc = el("div", "c c-loc");
+      loc.append(el("div", "loc", r.locality));
+      if (showCountry) loc.append(el("div", "sub", r.country));
+
+      const type = el("div", "c c-type");
+      type.append(el("span", "pill", r.type));
+      const st = el("div", "c c-status");
+      st.append(statusChip(r.status));
+      const date = el("div", "c c-date", r.lastReviewed);
+      const go = el("div", "c c-go");
+      go.setAttribute("aria-hidden", "true");
+
+      li.append(ref, name, loc, type, st, date, go);
+      return li;
+    }
+
+    function renderRows(list, showCountry) {
+      const ul = el("ul", "rows");
+      list.slice().sort((a, b) => byText(a.id, b.id)).forEach(r => ul.append(recRow(r, showCountry)));
+      return ul;
+    }
+
+    function renderCountry(g, levels) {
+      const block = el("div", "cblock");
+      const label = el("div", "clabel");
+      label.append(el("span", "iso", g.records[0].iso));
+      const text = el("div");
+      text.append(el("h4", "cname", g.key));
+      const sub = [plural(g.records.length, "record")];
+      if (levels[0] === "country") sub.push(`${g.records[0].region}, ${g.records[0].continent}`);
+      sub.forEach(t => text.append(el("div", "csub", t)));
+      label.append(text);
+      block.append(label, renderRows(g.records, false));
+      return block;
+    }
+
+    function makeBand(g) {
+      const s = el("summary", "band");
+      s.append(el("span", "chev"));
+      if (g.kind === "status") s.append(el("span", "band-dot sw st-" + STATUS_CLASS[g.key]));
+      s.append(el("span", "band-title", g.key));
+      if (g.kind === "region") s.append(el("span", "band-tag", regionContinent[g.key]));
+      const meta = el("span", "band-meta");
+      metaFor(g).forEach(t => meta.append(el("span", null, t)));
+      s.append(meta);
+      return s;
+    }
+
+    function renderGroup(g, depth, levels) {
+      if (g.kind === "country") return renderCountry(g, levels);
+
+      const showCountry = !levels.includes("country");
+      const body = [];
+      if (g.children) g.children.forEach(c => body.push(renderGroup(c, depth + 1, levels)));
+      else body.push(renderRows(g.records, showCountry));
+
+      if (depth === 0) {
+        const d = el("details", "grp");
+        d.dataset.key = state.mode + "|" + g.path.join("|");
+        d.open = !collapsed.has(d.dataset.key);
+        const inner = el("div", "grp-body");
+        inner.append(...body);
+        d.append(makeBand(g), inner);
+        return d;
+      }
+
+      const wrap = el("div", "sub-grp");
+      const sb = el("div", "subband");
+      sb.append(el("h4", null, g.key), el("span", "sub-count", metaFor(g).join(", ")));
+      wrap.append(sb, ...body);
+      return wrap;
+    }
+
+    function colsHeader(gutter) {
+      const w = el("div", "cols-wrap" + (gutter ? " has-gutter" : ""));
+      w.setAttribute("aria-hidden", "true");
+      if (gutter) w.append(el("div", "cols-gutter", "Country"));
+      const c = el("div", "cols");
+      [["c-ref", "File"], ["c-name", "Designation"], ["c-loc", "Locality"], ["c-type", "Type"], ["c-status", "Status"], ["c-date", "Reviewed"], ["c-go", ""]]
+        .forEach(([cls, t]) => c.append(el("div", "c " + cls, t)));
+      w.append(c);
+      return w;
+    }
+
+    function renderResults(list) {
+      resultsHost.replaceChildren();
+      $("emptyState").hidden = list.length !== 0;
+      if (!list.length) return;
+      const levels = MODES[state.mode];
+      resultsHost.append(colsHeader(levels.includes("country")));
+      buildGroups(list, levels).forEach(g => resultsHost.append(renderGroup(g, 0, levels)));
+    }
+
+    function updateToggleAll() {
+      const ds = [...resultsHost.querySelectorAll("details.grp")];
+      toggleAllBtn.hidden = ds.length === 0;
+      toggleAllBtn.textContent = ds.some(d => d.open) ? "Collapse all" : "Expand all";
+    }
+
+    function updateSummary(list) {
+      const rc = $("resultCount");
+      rc.replaceChildren();
+      const first = el("span");
+      first.append(el("strong", null, String(list.length)), document.createTextNode(` of ${records.length} records`));
+      rc.append(first,
+        el("span", null, plural(uniq(list.map(r => r.continent)).length, "continent")),
+        el("span", null, plural(uniq(list.map(r => r.country)).length, "country", "countries")));
+    }
+
+    function updateControls() {
+      document.querySelectorAll("#modeSeg [data-mode]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === state.mode)));
+      const dirty = state.q.trim() || state.continent || state.region || state.country || state.status || state.type;
+      resetBtn.disabled = !dirty;
+    }
+
+    function render() {
+      syncState();
+      renderFilters();
+      const list = records.filter(r => matches(r));
+      updateTabs();
+      renderResults(list);
+      updateSummary(list);
+      updateControls();
+      updateToggleAll();
+    }
+
+    function resetFilters() {
+      Object.assign(state, { q: "", continent: "", region: "", country: "", status: "", type: "" });
+      searchInput.value = "";
+    }
+
+    function jumpTo(continent, region) {
+      resetFilters();
+      state.continent = continent || "";
+      state.region = region || "";
+      render();
+      $("directory").scrollIntoView({ block: "start" });
+    }
+
+    /* ---------- record dossier ---------- */
+    function addDetail(label, value) {
+      const d = el("div", "detail");
+      d.append(el("div", "key", label), el("div", "value", value));
+      return d;
+    }
+
+    function openRecord(id, trigger) {
+      const r = records.find(item => item.id === id);
+      if (!r) return;
+      lastFocusedElement = trigger || document.activeElement;
+      $("modalId").textContent = `FILE REFERENCE / ${r.id}`;
+      $("modalTitle").textContent = r.alias;
+      $("modalCrumbs").textContent = [r.continent, r.region, r.country].join("  \u203A  ");
+
+      const badges = $("modalBadges");
+      badges.replaceChildren();
+      [r.status, r.activity, `Confidence: ${r.confidence}`].forEach(t => badges.append(el("span", "modal-badge", t)));
+
+      $("locGrid").replaceChildren(...[
+        ["Continent", r.continent], ["Region", r.region], ["Country", `${r.country} (${r.iso})`], ["Locality", r.locality]
+      ].map(([k, v]) => addDetail(k, v)));
+      $("detailGrid").replaceChildren(...[
+        ["Subject type", r.type], ["Primary classification", r.activity], ["Record confidence", r.confidence],
+        ["Listed identity", r.identity], ["Affiliation", r.affiliation],
+        ["First recorded", r.firstRecorded], ["Last reviewed", r.lastReviewed]
+      ].map(([k, v]) => addDetail(k, v)));
+
+      $("modalSummary").textContent = r.summary;
+      $("modalNotes").textContent = r.notes;
+      $("modalUpdated").textContent = `Last reviewed ${r.lastReviewed}`;
+
+      const refs = $("modalReferences");
+      refs.replaceChildren();
+      r.references.forEach(x => refs.append(el("span", "reference", x)));
+
+      const history = $("modalHistory");
+      history.replaceChildren();
+      r.history.forEach(item => {
+        const entry = el("div", "history-item");
+        entry.append(el("div", "history-date", item.date), el("div", "history-text", item.text));
+        history.append(entry);
+      });
+
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      $("closeModal").focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      if (lastFocusedElement && typeof lastFocusedElement.focus === "function") lastFocusedElement.focus();
+    }
+
+
+
+    /* ---------- anomalous individual register ---------- */
+    const anomalySearch = $("anomalySearch");
+    const anomalyClassFilter = $("anomalyClassFilter");
+    const anomalyCountryFilter = $("anomalyCountryFilter");
+    const anomalyStatusFilter = $("anomalyStatusFilter");
+    const anomalyReset = $("anomalyReset");
+    const anomalyResults = $("anomalyResults");
+    const subjectModal = $("subjectModal");
+    let lastSubjectTrigger = null;
+
+    $("anomalyTotal").textContent = anomalousSubjects.length;
+    $("superhumanTotal").textContent = anomalousSubjects.filter(s => s.class === "Superhuman").length;
+    $("superhumanoidTotal").textContent = anomalousSubjects.filter(s => s.class === "Superhumanoid").length;
+    [...new Set(anomalousSubjects.map(s => s.country))].sort(byText).forEach(country => anomalyCountryFilter.add(new Option(country, country)));
+
+    function matchAnomaly(subject) {
+      const q = anomalySearch.value.trim().toLocaleLowerCase();
+      const searchable = [subject.id, subject.designation, subject.class, subject.taxonomy, subject.country, subject.locality, subject.status, subject.identity, subject.age, subject.affiliation, subject.background, subject.origin, subject.abilities.map(a => `${a.name} ${a.detail}`).join(" "), subject.limits, subject.personality, subject.priorities].join(" ").toLocaleLowerCase();
+      return (!q || searchable.includes(q)) &&
+        (!anomalyClassFilter.value || subject.class === anomalyClassFilter.value) &&
+        (!anomalyCountryFilter.value || subject.country === anomalyCountryFilter.value) &&
+        (!anomalyStatusFilter.value || subject.status === anomalyStatusFilter.value);
+    }
+
+    function renderAnomalyCards() {
+      const list = anomalousSubjects.filter(matchAnomaly).sort((a,b) => byText(a.id,b.id));
+      anomalyResults.replaceChildren();
+      $("anomalyEmpty").hidden = list.length !== 0;
+      $("anomalyResultCount").replaceChildren();
+      $("anomalyResultCount").append(el("strong", null, String(list.length)), document.createTextNode(` of ${anomalousSubjects.length} individual files`));
+      list.forEach(subject => {
+        const card = el("article", "anomaly-card");
+        const top = el("div", "anomaly-card-top");
+        top.append(el("span", "anomaly-file", subject.id));
+        top.append(el("span", "anomaly-class" + (subject.class === "Superhumanoid" ? " superhumanoid" : ""), subject.class));
+        const title = el("h3", null, subject.designation);
+        const place = el("div", "anomaly-location", `${subject.locality} · ${subject.country}`);
+        const summary = el("p", "anomaly-summary", subject.background.length > 240 ? subject.background.slice(0,237).trimEnd() + "…" : subject.background);
+        const meta = el("div", "anomaly-meta");
+        [["Primary manifestation", subject.abilities[0].name], ["Identity", subject.identity], ["Age estimate", subject.age], ["Last reviewed", subject.lastReviewed]].forEach(([k,v]) => {
+          const item = el("div"); item.append(el("span", null, k), el("b", null, v)); meta.append(item);
+        });
+        const bottom = el("div", "anomaly-card-bottom");
+        bottom.append(statusChip(subject.status));
+        const open = el("button", "anomaly-open", "Open individual file");
+        open.type = "button"; open.dataset.subject = subject.id;
+        bottom.append(open);
+        card.append(top, title, place, summary, meta, bottom);
+        anomalyResults.append(card);
+      });
+      const dirty = anomalySearch.value.trim() || anomalyClassFilter.value || anomalyCountryFilter.value || anomalyStatusFilter.value;
+      anomalyReset.disabled = !dirty;
+    }
+
+    function openAnomalyRecord(id, trigger) {
+      const subject = anomalousSubjects.find(item => item.id === id);
+      if (!subject) return;
+      lastSubjectTrigger = trigger || document.activeElement;
+      $("subjectModalId").textContent = `INDIVIDUAL FILE / ${subject.id}`;
+      $("subjectModalTitle").textContent = subject.designation;
+      $("subjectModalCrumbs").textContent = [subject.continent, subject.region, subject.country, subject.locality].join("  ›  ");
+      const badges = $("subjectModalBadges");
+      badges.replaceChildren();
+      [subject.class, subject.status, `Confidence: ${subject.confidence}`].forEach(label => badges.append(el("span", "modal-badge", label)));
+      $("subjectFacts").replaceChildren(...[
+        ["Classification", subject.class], ["Biological taxonomy", subject.taxonomy], ["Jurisdiction", `${subject.country} (${subject.iso})`],
+        ["Locality", subject.locality], ["Age presentation", subject.age], ["Pronouns in record", subject.pronouns],
+        ["Identity status", subject.identity], ["First recorded", subject.firstRecorded], ["Last reviewed", subject.lastReviewed],
+        ["Assessment confidence", subject.confidence], ["File status", subject.status]
+      ].map(([k,v]) => addDetail(k,v)));
+      $("subjectBackground").textContent = subject.background;
+      $("subjectOrigin").textContent = subject.origin;
+      // Power-set entries are intentionally empty in the sample data so they can be
+      // filled in by editing each subject's `powerSet` array below.
+      const powerSetHost = $("subjectPowerSet");
+      powerSetHost.replaceChildren();
+      (subject.powerSet || []).forEach(power => {
+        const item = el("div", "profile-item");
+        item.append(el("strong", null, power.name), el("span", null, power.detail));
+        powerSetHost.append(item);
+      });
+      const abilityHost = $("subjectAbilities");
+      abilityHost.replaceChildren();
+      subject.abilities.forEach(ability => {
+        const item = el("div", "profile-item");
+        item.append(el("strong", null, ability.name), el("span", null, ability.detail));
+        abilityHost.append(item);
+      });
+      $("subjectLimits").textContent = subject.limits;
+      $("subjectPersonality").textContent = subject.personality;
+      $("subjectPriorities").textContent = `Stated priorities: ${subject.priorities}`;
+      $("subjectPublicRecord").textContent = subject.publicRecord;
+      $("subjectAffiliation").textContent = subject.affiliation;
+      $("subjectReferences").replaceChildren(...subject.references.map(ref => el("span", "reference", ref)));
+      const history = $("subjectHistory");
+      history.replaceChildren();
+      subject.history.forEach(entry => {
+        const item = el("div", "history-item");
+        item.append(el("div", "history-date", entry.date), el("div", "history-text", entry.text));
+        history.append(item);
+      });
+      $("subjectModalUpdated").textContent = `Last reviewed ${subject.lastReviewed}`;
+      subjectModal.classList.add("open");
+      subjectModal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      $("closeSubjectModal").focus();
+    }
+
+    function closeSubjectModal() {
+      subjectModal.classList.remove("open");
+      subjectModal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = modal.classList.contains("open") ? "hidden" : "";
+      if (lastSubjectTrigger && typeof lastSubjectTrigger.focus === "function") lastSubjectTrigger.focus();
+    }
+
+    [anomalySearch, anomalyClassFilter, anomalyCountryFilter, anomalyStatusFilter].forEach(control => {
+      control.addEventListener(control === anomalySearch ? "input" : "change", renderAnomalyCards);
+    });
+    anomalyReset.addEventListener("click", () => {
+      anomalySearch.value = ""; anomalyClassFilter.value = ""; anomalyCountryFilter.value = ""; anomalyStatusFilter.value = "";
+      renderAnomalyCards(); anomalySearch.focus();
+    });
+    anomalyResults.addEventListener("click", event => {
+      const button = event.target.closest("button[data-subject]");
+      if (button) openAnomalyRecord(button.dataset.subject, button);
+    });
+    $("closeSubjectModal").addEventListener("click", closeSubjectModal);
+    subjectModal.addEventListener("click", event => { if (event.target === subjectModal) closeSubjectModal(); });
+
+
+    /* ---------- events ---------- */
+    searchInput.addEventListener("input", () => { state.q = searchInput.value; render(); });
+    regionSel.addEventListener("change", () => { state.region = regionSel.value; render(); });
+    countrySel.addEventListener("change", () => { state.country = countrySel.value; render(); });
+    statusSel.addEventListener("change", () => { state.status = statusSel.value; render(); });
+    typeSel.addEventListener("change", () => { state.type = typeSel.value; render(); });
+    resetBtn.addEventListener("click", () => { resetFilters(); render(); searchInput.focus(); });
+
+    $("continentTabs").addEventListener("click", e => {
+      const b = e.target.closest("[data-continent]");
+      if (!b) return;
+      state.continent = b.dataset.continent;
+      render();
+    });
+    $("modeSeg").addEventListener("click", e => {
+      const b = e.target.closest("[data-mode]");
+      if (!b) return;
+      state.mode = b.dataset.mode;
+      render();
+    });
+    const jumpHandler = e => {
+      const b = e.target.closest("[data-continent]");
+      if (b) jumpTo(b.dataset.continent, b.dataset.region);
+    };
+    $("coverageList").addEventListener("click", jumpHandler);
+    $("regionList").addEventListener("click", jumpHandler);
+
+    $("heroSearch").addEventListener("submit", e => {
+      e.preventDefault();
+      resetFilters();
+      state.q = heroQuery.value;
+      searchInput.value = heroQuery.value;
+      render();
+      $("directory").scrollIntoView({ block: "start" });
+    });
+
+    toggleAllBtn.addEventListener("click", () => {
+      const ds = [...resultsHost.querySelectorAll("details.grp")];
+      const open = ds.some(d => d.open);
+      ds.forEach(d => { d.open = !open; });
+    });
+    // "toggle" does not bubble, so listen in the capture phase.
+    resultsHost.addEventListener("toggle", e => {
+      const d = e.target;
+      if (!(d instanceof HTMLDetailsElement) || !d.classList.contains("grp")) return;
+      if (d.open) collapsed.delete(d.dataset.key); else collapsed.add(d.dataset.key);
+      updateToggleAll();
+    }, true);
+
+    resultsHost.addEventListener("click", e => {
+      const row = e.target.closest("li.rec");
+      if (row) openRecord(row.dataset.record, row.querySelector(".alias-btn"));
+    });
+
+    $("closeModal").addEventListener("click", closeModal);
+    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", e => {
+      const subjectOpen = subjectModal.classList.contains("open");
+      const vigilanteOpen = modal.classList.contains("open");
+      if (!subjectOpen && !vigilanteOpen) return;
+      if (e.key === "Escape") { if (subjectOpen) closeSubjectModal(); else closeModal(); }
+      if (e.key === "Tab") { e.preventDefault(); $(subjectOpen ? "closeSubjectModal" : "closeModal").focus(); }
+    });
+
+    buildCoverage();
+    buildTabs();
+    render();
+    renderAnomalyCards();
+  </script>
+</body>
+</html>
