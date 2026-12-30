@@ -173,6 +173,8 @@ h1{margin-top:clamp(48px,9vh,110px);font-size:clamp(46px,6.6vw,112px);line-heigh
       "United Kingdom": { iso: "GB", continent: "Europe", region: "Northern Europe" },
       "France":         { iso: "FR", continent: "Europe", region: "Western Europe" },
       "Germany":        { iso: "DE", continent: "Europe", region: "Western Europe" },
+      "Russia":        { iso: "RU", continent: "Asia", region: "Northern Asia" },
+      "Bulgaria":        { iso: "BU", continent: "Asia", region: "Eastern Europe" },
       "Netherlands":    { iso: "NL", continent: "Europe", region: "Western Europe" },
       "Italy":          { iso: "IT", continent: "Europe", region: "Southern Europe" },
       "Japan":          { iso: "JP", continent: "Asia", region: "Eastern Asia" },
@@ -221,7 +223,7 @@ h1{margin-top:clamp(48px,9vh,110px);font-size:clamp(46px,6.6vw,112px);line-heigh
         history: [{date:"07 Nov 2026", text:"Multiple uses of the designation retained as one provisional network record."},{date:"13 May 2023", text:"Community references cross-indexed."},{date:"22 Jun 2021", text:"First recorded use of the name."}]
       },
       {
-        id: "IVR-007", alias: "SOUTHERN CROSS", type: "Network", country: "Australia", locality: "Melbourne, Victoria", activity: "Search support", status: "Dormant", firstRecorded: "11 Mar 2017", lastReviewed: "30 Aug 2026", confidence: "Moderate", identity: "Former membership not documented", affiliation: "Volunteer network alleged", references: ["MEL-17-052", "VIC-19-088"],
+        id: "IVR-007", alias: "Kommunisticheskiye derzhavy Yevropy", type: "Network", country: "Bulgaria", locality: "Buzludzha Peak, Bulgaria", activity: "Search support", status: "Active", firstRecorded: "02 Sep 1981", lastReviewed: "30 Aug 2026", confidence: "Moderate", identity: "Former membership not documented", affiliation: "Volunteer network alleged", references: ["MEL-17-052", "VIC-19-088"],
         summary: "A former network name in fictional accounts of volunteer search support and coordination with residents during severe-weather disruptions. The archive contains no recent activity attributed to the same group.",
         notes: "The available narrative does not establish whether the network formally dissolved, changed its name, or ceased public-facing activity. Dormant is an administrative description only.",
         history: [{date:"30 Aug 2026", text:"Status reviewed; no later reference identified."},{date:"06 Oct 2019", text:"Last known public-facing reference added."},{date:"11 Mar 2017", text:"Network designation entered."}]
@@ -468,6 +470,7 @@ const CITIES = {
   "Coral Gables": [-80.2684, 25.7215], "North Miami": [-80.1867, 25.8901],
   "Hollywood": [-80.1495, 26.0112], "Fort Lauderdale": [-80.1373, 26.1224],
   "Kendall": [-80.3173, 25.6793]
+  "Buzludzha Peak": [25.3933, 42.7361]
 };
 all.forEach(r => r.city = r.locality.split(",")[0]);
 // ground and ink for each status; markers stand out from both
