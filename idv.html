@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -173,8 +174,6 @@ h1{margin-top:clamp(48px,9vh,110px);font-size:clamp(46px,6.6vw,112px);line-heigh
       "United Kingdom": { iso: "GB", continent: "Europe", region: "Northern Europe" },
       "France":         { iso: "FR", continent: "Europe", region: "Western Europe" },
       "Germany":        { iso: "DE", continent: "Europe", region: "Western Europe" },
-      "Russia":        { iso: "RU", continent: "Asia", region: "Northern Asia" },
-      "Bulgaria":        { iso: "BU", continent: "Asia", region: "Eastern Europe" },
       "Netherlands":    { iso: "NL", continent: "Europe", region: "Western Europe" },
       "Italy":          { iso: "IT", continent: "Europe", region: "Southern Europe" },
       "Japan":          { iso: "JP", continent: "Asia", region: "Eastern Asia" },
@@ -223,7 +222,7 @@ h1{margin-top:clamp(48px,9vh,110px);font-size:clamp(46px,6.6vw,112px);line-heigh
         history: [{date:"07 Nov 2026", text:"Multiple uses of the designation retained as one provisional network record."},{date:"13 May 2023", text:"Community references cross-indexed."},{date:"22 Jun 2021", text:"First recorded use of the name."}]
       },
       {
-        id: "IVR-007", alias: "Kommunisticheskiye derzhavy Yevropy", type: "Network", country: "Bulgaria", locality: "Buzludzha Peak, Bulgaria", activity: "Search support", status: "Active", firstRecorded: "02 Sep 1981", lastReviewed: "30 Aug 2026", confidence: "Moderate", identity: "Former membership not documented", affiliation: "Volunteer network alleged", references: ["MEL-17-052", "VIC-19-088"],
+        id: "IVR-007", alias: "SOUTHERN CROSS", type: "Network", country: "Australia", locality: "Melbourne, Victoria", activity: "Search support", status: "Dormant", firstRecorded: "11 Mar 2017", lastReviewed: "30 Aug 2026", confidence: "Moderate", identity: "Former membership not documented", affiliation: "Volunteer network alleged", references: ["MEL-17-052", "VIC-19-088"],
         summary: "A former network name in fictional accounts of volunteer search support and coordination with residents during severe-weather disruptions. The archive contains no recent activity attributed to the same group.",
         notes: "The available narrative does not establish whether the network formally dissolved, changed its name, or ceased public-facing activity. Dormant is an administrative description only.",
         history: [{date:"30 Aug 2026", text:"Status reviewed; no later reference identified."},{date:"06 Oct 2019", text:"Last known public-facing reference added."},{date:"11 Mar 2017", text:"Network designation entered."}]
@@ -296,13 +295,13 @@ h1{margin-top:clamp(48px,9vh,110px);font-size:clamp(46px,6.6vw,112px);line-heigh
         history:[{date:"02 Dec 2026",text:"Review completed; two recent references retained as separate, partially corroborating accounts."},{date:"09 May 2024",text:"A statement attributed to the subject was added to the public-interest file."},{date:"18 Oct 2020",text:"Initial riverfront incident entered into the register."}], references:["NLR-20-118","OH-RV-24-033","IVX-26-009"]
       },
       {
-        id:"IVX-002", designation:"LYCO", class:"Transhuman", taxonomy:"Homo-Auctus", country:"United States", locality: "Miami, Florida, USA", status:"Reported active", identity:"Identity known to one fictional advocacy contact; withheld", age:"Likely 19-20", pronouns:"She-Her in public correspondence", firstRecorded:"07 Jan 2019", lastReviewed:"18 Nov 2026", confidence:"Moderate", affiliation:"Independent", originTitle:"",
-        background:"Lyco is a Miami Metropolitan Area-based individual whose.... Personal details beyond the subject’s own broad age estimate have been withheld at the subject’s request. No evidence suggests that the designation represents a team.",
+        id:"IVX-002", designation:"LYCO", class:"Transhuman", taxonomy:"Homo-Auctus", country:"Canada", locality: "Montréal, Québec, Canada", status:"Reported active", identity:"Identity known to one fictional advocacy contact; withheld", age:"Likely 19-20", pronouns:"She-Her in public correspondence", firstRecorded:"07 Jan 2019", lastReviewed:"18 Nov 2026", confidence:"Moderate", affiliation:"Independent", originTitle:"",
+        background:"Lyco is a Montréal-based individual whose.... Personal details beyond the subject’s own broad age estimate have been withheld at the subject’s request. No evidence suggests that the designation represents a team.",
         origin:"UNKNOWN",
         powerSet:[],
         abilities:[{name:"Super-Strength",detail:"TBD"}, {name:"Spinnerets",detail:"Determined to be located in their forearms."},{name:"Venomous Fangs",detail:"Elongated canines with a temporary paralyising venom gland to be determined to be right below their maxillary sinuses with evidence from SSA-3851"}],
         limits:"",
-        personality:"Interviews portray Lyco as upbeat, energetic and immature at times. They deal well with public relations when speaking to news outlets and local authorities. They have expressed their distaste in working with federal organizations.",
+        personality:"Interviews portray Lyco as patient, methodical, and reluctant to be treated as a specialist. Volunteers describe a preference for practical assistance over public attention. The subject has publicly objected to media descriptions that imply they were born a spider-like being",
         priorities:"The subject has repeatedly emphasized accessible warming spaces, clear public warnings, and the dignity of people seeking help during winter emergencies.",
         publicRecord:"The record contains community bulletins, two attributed interviews, and several inconsistent witness accounts. No formal affiliation is established. Activity is described as local and civilian in character; current status remains reported active.",
         history:[{date:"18 Nov 2026",text:"Winter outreach references reviewed; no change to identity assessment."},{date:"03 Feb 2022",text:"First attributed interview indexed."},{date:"07 Jan 2019",text:"Initial cold-weather response report recorded."}], references:["MTL-19-007","QC-22-041","CIV-26-018"]
@@ -469,7 +468,7 @@ const CITIES = {
   "Miami Beach": [-80.1300, 25.7907], "Doral": [-80.3553, 25.8195],
   "Coral Gables": [-80.2684, 25.7215], "North Miami": [-80.1867, 25.8901],
   "Hollywood": [-80.1495, 26.0112], "Fort Lauderdale": [-80.1373, 26.1224],
-  "Kendall": [-80.3173, 25.6793]
+  "Kendall": [-80.3173, 25.6793],
   "Buzludzha Peak": [25.3933, 42.7361]
 };
 all.forEach(r => r.city = r.locality.split(",")[0]);
